@@ -1,0 +1,12 @@
+{
+  "name": "aide-skills",
+  "interface": { "displayName": "aide skills" },
+  "plugins": [
+    {
+      "name": "aide",
+      "source": { "source": "local", "path": "./" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "aide-skills",
+  "description": "The aide plugin: spec-driven skills for Claude Code.",
+  "owner": { "name": "Avram Burdev" },
+  "plugins": [
+    {
+      "name": "aide",
+      "source": "./",
+      "description": "Spec-driven skills: interview, system spec, feature specs with Gherkin, tickets, architecture and e2e test contracts."
+    }
+  ]
+}
