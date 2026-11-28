@@ -12,6 +12,12 @@ The plugin name is `aide`.
 5. `aide-architecture`: tech stack, system design and the rules for the code (structure, interfaces, data model, conventions).
    Output: `architecture/architecture.md` and detail files in `architecture/`.
 
+Design skill (any time after the system spec):
+
+- `aide-create-design-system`: design principles, tokens (color, type, spacing, shape, motion), component rules and UX patterns.
+  It reads the specs and your mood board images in `design/references/`. Tech-agnostic, no mockups.
+  Output: `design/design-system.md` and detail files in `design/`.
+
 Other skills:
 
 - `aide-dev-create-tests`: the AI uses it during implementation to keep a short list of the e2e test cases of one ticket.
