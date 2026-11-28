@@ -142,7 +142,7 @@ The agents follow the design system only if the project tells them to. Do this o
 ## Step 10: Next step
 
 Tell the user the next step in one line:
-"The design system is ready. The UI design and the UI code use the files in `design/`."
+"The design system is ready. Next: run `/aide-create-ui-design <ID>` to design the screens of a feature."
 
 ## Language
 

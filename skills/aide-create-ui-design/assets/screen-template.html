@@ -1,0 +1,48 @@
+<!doctype html>
+<!-- Add data-themes="light dark" to <html> if the design system has a dark theme. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[ID] [Feature]: [Screen]</title>
+<link rel="stylesheet" href="../../tokens.css">
+<link rel="stylesheet" href="../../components.css">
+<link rel="stylesheet" href="../../sheet.css">
+<script src="../../sheet.js" defer></script>
+<style>
+/* Layout of this screen. Use .s-<name> classes and tokens only. */
+.s-page { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-4); }
+</style>
+</head>
+<body class="sheet">
+
+<header class="sheet-head">
+  <h1>[ID] [Feature]: [Screen]</h1>
+  <p>Feature spec: <a href="../../../../specs/feature/[ID]-[name]/spec.md">[ID]-[name]/spec.md</a>. Overview: <a href="overview.md">overview.md</a>.</p>
+</header>
+
+<section class="sheet-section">
+  <h2>[Main state]</h2>
+  <div class="sheet-row">
+    <figure class="frame" id="[screen]-[state]-compact" data-w="390" data-h="844">
+      <figcaption><b>[State]</b> compact 390 x 844</figcaption>
+      <div class="screen design">
+        <main class="s-page">
+          <!-- The screen. Use the component classes of components.css. -->
+        </main>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<aside class="sheet-notes">
+  <h2>Notes for the engineer</h2>
+  <ul>
+    <li>Components: [list].</li>
+    <li>Behavior: [what happens on click, what moves, what scrolls].</li>
+    <li>Scenarios: [names].</li>
+  </ul>
+</aside>
+
+</body>
+</html>
