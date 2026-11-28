@@ -12,11 +12,13 @@ The plugin name is `aide`.
 5. `aide-architecture`: tech stack, system design and the rules for the code (structure, interfaces, data model, conventions).
    Output: `architecture/architecture.md` and detail files in `architecture/`.
 
-Design skill (any time after the system spec):
+Design skills (any time after the system spec):
 
 - `aide-create-design-system`: design principles, tokens (color, type, spacing, shape, motion), component rules and UX patterns.
   It reads the specs and your mood board images in `design/references/`. Tech-agnostic, no mockups.
   Output: `design/design-system.md` and detail files in `design/`.
+- `aide-create-ui-design`: high-fidelity mockups of the screens of one feature, as static HTML pages, plus a sheet for each component.
+  Open `design/ui/index.html` in a browser. Optional PNG export (needs Google Chrome, Chromium, Microsoft Edge or Brave).
 
 Other skills:
 

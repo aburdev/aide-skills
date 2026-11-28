@@ -1,0 +1,96 @@
+/* Look of the mockup pages (aide). This file is not part of the design. Do not edit it per project. */
+
+/* The page around the frames uses fixed neutral colors, so it does not change with the design or the theme. */
+.sheet {
+  margin: 0;
+  padding: 40px;
+  background: #e8e8eb;
+  color: #3a3a41;
+  font: 400 13px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.sheet a { color: #2f55d4; }
+.sheet-head { max-width: 960px; margin: 0 0 32px; }
+.sheet-head h1 { margin: 0 0 4px; font-size: 20px; font-weight: 600; line-height: 1.3; color: #1d1d22; }
+.sheet-head p { margin: 0; color: #5b5b65; }
+
+.sheet-section { margin: 0 0 56px; }
+.sheet-section > h2 { margin: 0 0 16px; font-size: 15px; font-weight: 600; color: #1d1d22; }
+
+.sheet-row { display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start; }
+
+.frame { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.frame > figcaption { display: flex; gap: 12px; align-items: baseline; color: #5b5b65; font-size: 12px; }
+.frame > figcaption b { color: #1d1d22; font-weight: 600; }
+.frame > figcaption a { margin-left: auto; font-size: 12px; }
+
+/* The design surface: a screen, or a cell of a component sheet. It uses the tokens of the design. */
+.design {
+  background: var(--color-background, #ffffff);
+  color: var(--color-text, #111111);
+  font-family: var(--type-body-family, system-ui, sans-serif);
+  font-size: var(--type-body-size, 16px);
+  line-height: var(--type-body-line, 24px);
+  font-weight: var(--type-body-weight, 400);
+}
+.screen {
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 1px 2px #00000014, 0 8px 24px #0000001f;
+}
+.screen *, .screen *::before, .screen *::after, .design *, .design *::before, .design *::after { box-sizing: border-box; }
+
+/* Fold line: the bottom of the real screen, when the frame is taller. */
+.sheet-fold {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0;
+  border-top: 1px dashed #e0306e;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Notes for the engineer. */
+.sheet-notes {
+  max-width: 520px;
+  margin-top: 24px;
+  padding: 16px 20px;
+  background: #ffffff;
+  border-radius: 8px;
+  color: #3a3a41;
+}
+.sheet-notes h2 { margin: 0 0 8px; font-size: 13px; font-weight: 600; color: #1d1d22; }
+.sheet-notes ul { margin: 0; padding-left: 18px; }
+
+/* Component sheets. */
+.state-table { border-collapse: separate; border-spacing: 8px; margin: -8px; }
+.state-table th { padding: 4px 8px; font-size: 12px; font-weight: 600; color: #5b5b65; text-align: left; white-space: nowrap; }
+.state-table td.design { padding: 24px; border-radius: 6px; vertical-align: middle; }
+.spec-table { border-collapse: collapse; background: #ffffff; border-radius: 8px; overflow: hidden; font-size: 12px; }
+.spec-table th, .spec-table td { padding: 8px 14px; border-bottom: 1px solid #ececf0; text-align: left; vertical-align: top; }
+.spec-table th { color: #1d1d22; font-weight: 600; background: #f6f6f8; }
+.spec-table code { font-size: 12px; }
+
+/* Gallery. */
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; padding: 0; list-style: none; }
+.gallery li { background: #ffffff; border-radius: 8px; padding: 14px 16px; }
+.gallery li span { display: block; color: #5b5b65; font-size: 12px; }
+
+/* Theme switch. */
+.sheet-theme {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  padding: 6px 12px;
+  border: 1px solid #c9c9d1;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #1d1d22;
+  font: inherit;
+  cursor: pointer;
+  z-index: 10000;
+}
+
+/* One-frame view (?frame=<id>), used for screenshots and the PNG export. */
+.sheet-solo { margin: 0; padding: 0; background: #ffffff; }
+.sheet-solo > .screen { box-shadow: none; }
