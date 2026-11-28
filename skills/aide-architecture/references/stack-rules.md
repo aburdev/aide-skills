@@ -47,3 +47,4 @@ Always list these in "Check these", with the reason:
 3. The cloud provider or hosting.
 4. The login provider.
 5. One application or several services.
+6. The code structure style (for example clean architecture or vertical slices).

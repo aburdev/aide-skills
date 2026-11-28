@@ -9,7 +9,8 @@ The plugin name is `aide`.
 2. `aide-create-spec`: system spec and a feature list. Output: `specs/spec.md`.
 3. `aide-create-feature`: detailed spec for one feature, with Gherkin scenarios.
 4. `aide-create-tickets`: splits one feature into small functional tickets.
-5. `aide-architecture`: tech stack and system design. Output: `architecture/architecture.md`.
+5. `aide-architecture`: tech stack, system design and the rules for the code (structure, interfaces, data model, conventions).
+   Output: `architecture/architecture.md` and detail files in `architecture/`.
 
 Other skills:
 

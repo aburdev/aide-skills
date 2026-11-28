@@ -1,6 +1,6 @@
 {
   "name": "aide",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Spec-driven skills: interview, system spec, feature specs with Gherkin, tickets, architecture and e2e test contracts.",
   "author": { "name": "Avram Burdev" },
   "repository": "https://github.com/aburdev/aide-skills",
