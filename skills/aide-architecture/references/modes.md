@@ -37,7 +37,7 @@ Who decides:
 3. Small decisions with one clear answer: make them yourself and mark them "(chosen by AI)".
 
 Questions (max 10, technical words are fine):
-1. Company standards: languages, frameworks, cloud, databases that are allowed or required.
+1. Company standards: languages, frameworks, cloud, databases and code structure styles that are allowed or required.
 2. Team: skills, size, who runs the system in production.
 3. Hosting: cloud provider, regions, on-premises rules.
 4. Scale: users, requests per second, data size, growth in the next 2 years.

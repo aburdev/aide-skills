@@ -19,7 +19,9 @@ The flow has two parts. They are separate.
 4. `aide-create-tickets`: splits one confirmed feature into small functional tickets (1 to 8 per feature).
    Each ticket is one business capability with 1 to 6 scenarios. Output: `tasks/overview.md` in the feature folder, plus one file per ticket (local)
    or items created directly in the ticket system (JIRA, GitLab, GitHub, Azure DevOps). The user picks one.
-5. `aide-architecture`: tech stack and system design for the whole system. Output: `architecture/architecture.md`.
+5. `aide-architecture`: tech stack and system design for the whole system. Output: `architecture/architecture.md`
+   (short, for the human) and detail files with high-level rules for the AI agents that write the code:
+   code structure, interfaces, data model (only with a database) and conventions. The rules follow the chosen stack.
    Two modes: guided (non-technical user or prototype, AI decides) and expert (technical user decides from options).
 
 ## Development skills
@@ -64,6 +66,10 @@ specs/
           F3-T1-log-hours-for-a-day.md e2e test cases of one ticket (aide-dev-create-tests, during implementation)
 architecture/
   architecture.md                  architecture (aide-architecture)
+  code-structure.md                modules, layers, dependency rules (aide-architecture)
+  interfaces.md                    API rules, API groups, events, external systems (aide-architecture)
+  data-model.md                    entities and owner modules, only with a database (aide-architecture)
+  conventions.md                   errors, validation, security, tests, libraries (aide-architecture)
 ```
 
 ## Folder rules
@@ -81,7 +87,7 @@ architecture/
 ## Rules for skills
 
 - Each skill works in Claude Code and in Codex. Both read the same `SKILL.md` format.
-  Each SKILL.md has a short section "Claude Code and Codex". Keep it the same in each skill (`aide-dev-create-tests` has one more line about the instructions file,
+  Each SKILL.md has a short section "Claude Code and Codex". Keep it the same in each skill (`aide-dev-create-tests` and `aide-architecture` have one more line about the instructions file,
   `aide-install` has one more item about the skills folder, the sandbox and the plugin).
 - Do not name a tool of only one product in the steps. Write "the question tool", not `AskUserQuestion`.
   Name the tools of both products only in the section "Claude Code and Codex".
