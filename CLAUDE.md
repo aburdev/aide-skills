@@ -5,12 +5,14 @@ The repo is one plugin, `aide`, for both tools. The repo root is the plugin root
 
 ## Flow
 
-The flow has two parts. They are separate.
+The flow has three parts. They are separate.
 
 - Functional part (steps 1 to 4): what to build and why. A non-technical person (product owner, manager,
   stakeholder) can do it. These skills never write technical design: no stack, system parts, APIs or databases.
 - Technical part (step 5 and later): the `aide-architecture` skill, and later more technical skills.
   They read the functional files. If they find a conflict, they report it. They do not change functional files.
+- Design part: the `aide-create-design-system` skill, and later a designer skill that makes mockups.
+  It reads the functional files. It is tech-agnostic: no framework, library or code. It does not change functional or technical files.
 
 1. `aide-interview-me`: questions until the idea is clear. Output: a short brief.
 2. `aide-create-spec`: high-level system spec and a feature list with IDs (F1, F2). Output: `specs/spec.md`.
@@ -23,6 +25,13 @@ The flow has two parts. They are separate.
    (short, for the human) and detail files with high-level rules for the AI agents that write the code:
    code structure, interfaces, data model (only with a database) and conventions. The rules follow the chosen stack.
    Two modes: guided (non-technical user or prototype, AI decides) and expert (technical user decides from options).
+
+Design part (runs any time after step 2):
+
+- `aide-create-design-system`: design principles, tokens (color, type, spacing, shape, motion), component rules and UX patterns
+  for the whole product. It reads the system spec, the feature specs and optional mood board images in `design/references/`,
+  and analyzes the images by itself. Platform-aware (web, mobile, desktop), but no technology. No mockups.
+  Output: `design/design-system.md` (short, for the human) and detail files for the designer and the agents that build the UI.
 
 ## Development skills
 
@@ -50,7 +59,7 @@ These skills are not steps of the flow. The AI uses them during implementation. 
 
 ## Folders in a user project
 
-`specs/` holds the functional files. `architecture/` holds the technical files. Keep them apart.
+`specs/` holds the functional files. `architecture/` holds the technical files. `design/` holds the design files. Keep them apart.
 One folder per feature. Later skills add more files to it, for example test cases.
 
 ```
@@ -70,6 +79,13 @@ architecture/
   interfaces.md                    API rules, API groups, events, external systems (aide-architecture)
   data-model.md                    entities and owner modules, only with a database (aide-architecture)
   conventions.md                   errors, validation, security, tests, libraries (aide-architecture)
+design/
+  design-system.md                 summary of the design system (aide-create-design-system)
+  foundations.md                   tokens: color, type, spacing, layout, shape, elevation, motion, icons
+  components.md                    components, variants, states, rules
+  patterns.md                      navigation, screen types, forms, feedback, content
+  references/                      mood board images (the user adds them)
+    analysis.md                    notes on each image, direction, conflicts
 ```
 
 ## Folder rules
@@ -88,7 +104,9 @@ architecture/
 
 - Each skill works in Claude Code and in Codex. Both read the same `SKILL.md` format.
   Each SKILL.md has a short section "Claude Code and Codex". Keep it the same in each skill (`aide-dev-create-tests` and `aide-architecture` have one more line about the instructions file,
+  `aide-create-design-system` has the same line and one more item about the image tool,
   `aide-install` has one more item about the skills folder, the sandbox and the plugin).
+- `aide-create-design-system` is built and tested for Claude Code first. Test it in Codex before you call it ready there.
 - Do not name a tool of only one product in the steps. Write "the question tool", not `AskUserQuestion`.
   Name the tools of both products only in the section "Claude Code and Codex".
 - Write skill names in the Claude Code form (`/aide-create-spec`). The section tells Codex to write `$` in place of `/`.
@@ -99,4 +117,4 @@ architecture/
   The user asks for changes in the chat, and the skill applies them to the file.
 - Skills do not change tickets unless the user tells them to.
 - Do not put links or names of source sites in skill files. Write the rules only.
-  The standard name "ASD-STE100" is allowed.
+  The standard names "ASD-STE100" and "WCAG 2.2" are allowed.
