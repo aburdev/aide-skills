@@ -1,6 +1,6 @@
 ---
 name: aide-dev-qa
-description: Check that the integration and e2e tests of one ticket cover each scenario and pass on the current code. If there is valid proof that the tests ran on this code, it does not run them again. If not, it runs them when it can, and else it reports what it could not verify. It does not change code or tests. Use when the aide-dev-qa agent checks a ticket, or when the user says "QA F3-T1", "are the scenarios tested" or "do the tests pass". Normally started by /aide-dev-implement. Not part of the spec flow.
+description: Check that the integration and e2e tests of one ticket cover each scenario and pass on the current code. If the task gives valid test proof from the engineers for this code, it does not run the tests again. If not, it runs them when it can, and else it reports what it could not verify. It changes no files. Use when the aide-dev-qa agent checks a ticket, or when the user says "QA F3-T1", "are the scenarios tested" or "do the tests pass". Normally started by /aide-dev-implement. Not part of the spec flow.
 license: Apache-2.0
 ---
 
@@ -8,7 +8,7 @@ license: Apache-2.0
 
 Check one ticket as the QA of the project.
 The focus is integration tests and e2e tests: each scenario must have a test, and each test must pass on the current code.
-Do not change code or tests. Report the gaps.
+Do not change any file. Report the gaps.
 
 Use this skill during implementation. It is not a step of the spec flow.
 Normally the `aide-dev-qa` agent uses it, when `/aide-dev-implement` starts the agent.
@@ -34,7 +34,8 @@ Apply it to the report.
 
 ## Step 1: Get the task
 
-1. The task gives you a ticket ID. If you run as an agent, do not ask the user. Write a missing thing under "Problems".
+1. The task gives you a ticket ID and the test proof from the engineers. If you run as an agent, do not ask the user. Write a missing thing under "Problems".
+   If the task gives no test proof, there is no proof. Do not write it under "Problems".
 2. If you run in the main session and the ticket ID is missing, ask the user for it.
 3. Read the role map. See "Claude Code and Codex".
    It gives the test commands of each role and the owner of the e2e tests.
@@ -44,7 +45,7 @@ Apply it to the report.
 
 1. Find the ticket in `specs/feature/*/tasks/<ticket ID>-*.md`. If the tickets are in a ticket system, use the link in `tasks/overview.md` of the feature.
 2. Read all scenarios of the ticket.
-3. Read the test case file `tasks/tests/<ticket file name>` of the feature. It lists the e2e cases and the "Runs".
+3. Read the test case file `tasks/tests/<ticket file name>` of the feature. It lists the e2e cases.
 4. Find the e2e tests in the code: search for the case IDs, for example "F3-T1-C".
 5. Find the integration tests of the ticket: search the test folders of each role for the ticket ID.
 
@@ -57,7 +58,7 @@ Apply it to the report.
 
 1. Read `references/proof.md`.
 2. Get the code state: `bash <folder of this skill>/scripts/code-state.sh`.
-3. For each kind of test (e2e, integration), check if "Runs" has valid proof for the current code.
+3. For each kind of test (e2e, integration), check if the test proof from the task is valid for the current code.
 4. If the proof is valid, do not run these tests again. Write "proof" as the source in the report.
 
 ## Step 5: Run the tests
@@ -68,9 +69,9 @@ Do this only for the kinds of tests that have no valid proof.
 2. Check that the tests can run here: the tools, the services and the data they need.
    If they cannot run, do not try to set up a large environment. Write the reason in the report.
 3. Run only the tests of this ticket, if the test tool can filter them. Else run the tests of the role.
-4. After each run, add a row in "Runs" of the test case file, with the rules in `references/proof.md`.
-   This row is the only change you make to a file.
-5. If a test fails, do not fix it. Write the failed test, the case or scenario, and the first line of the error.
+4. Write each run under "Runs" in the report, with the code state from step 4.
+5. Do not change any file. Do not write the run in the test case file.
+6. If a test fails, do not fix it. Write the failed test, the case or scenario, and the first line of the error.
 
 ## Step 6: Check by hand
 

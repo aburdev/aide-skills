@@ -56,4 +56,8 @@ Status: <done, blocked or partial>
    - "blocked": you could not start or continue. Say why under "Questions", "Rule breaks" or "Problems".
 2. Changed: list each changed file once. Group many files in one folder as "<folder>/ (<number> files)".
 3. Tests: write each command that you ran, with the result from the output. Never write a result that you did not see.
+   - The integration and e2e lines are the test proof for QA. If QA finds valid proof, it does not run these tests again.
+   - Each integration and e2e line has the code state from just before the run. A line with "-" is never valid proof.
+   - The result has the numbers from the output, with failed and skipped tests, for example "3 passed, 1 skipped".
+   - Write the lines in the order of the runs. The newest line of each kind is the last one.
 4. Findings: only when the task gave findings to fix.

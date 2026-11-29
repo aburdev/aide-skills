@@ -19,7 +19,7 @@ Code state: <ID>
 
 ## Runs
 
-- <e2e or integration>: `<command>` -> <result>. <"run by QA" or "proof from <time>">.
+- <role>, <e2e or integration>: `<command>` -> <result>. Code state: <ID>. <"run by QA" or "proof from the engineer">.
 
 ## Gaps
 
@@ -38,4 +38,5 @@ Code state: <ID>
 2. Give the gaps IDs Q1, Q2, Q3. In a second QA of the same ticket, continue the numbers.
 3. If there are no gaps, write "No gaps." in place of the table.
 4. "not verified": say what is missing to run the tests, for example "needs a database". The user decides.
-5. Never write a result that you did not see in a test output or in a valid "Runs" row.
+5. Never write a result that you did not see in a test output or in a valid line of the test proof.
+6. "Runs": one line for each kind of test of each role. Write it only in the report, not in a file.

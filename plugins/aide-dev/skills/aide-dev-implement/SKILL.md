@@ -91,7 +91,8 @@ Apply it to every question, status update and to the final report.
 
 ## Step 7: QA
 
-1. Start `aide-dev-qa` with the ticket.
+1. Start `aide-dev-qa` with the ticket and the test proof from the engineers.
+   The test proof is the integration and e2e lines under "Tests" of the newest engineer report of each role.
 2. If the verdict is "fail", start `aide-dev-engineer` for each role in "Who fixes". Give the role only its gaps.
 3. Then start `aide-dev-reviewer` once for the fix, and `aide-dev-qa` again.
 4. Max 3 QA runs. After the third QA with the verdict "fail", stop the loop. Ask the user what to do.

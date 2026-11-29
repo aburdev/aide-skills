@@ -62,7 +62,6 @@ Apply it to every test case and to each report to the user.
 2. Use the values of the case. Check each result in "Then", nothing less.
 3. When the test exists, set "Code" to "yes". Put the path of the test file in "Test code".
 4. If a test fails, fix the code. Change the case only if the user agrees that the case is wrong.
-5. After each run of the e2e or integration tests of the ticket, add a row in "Runs". Read `references/runs.md`.
 
 ## Step 5: Tell the user
 
@@ -70,7 +69,7 @@ At the end of your work on the ticket, write max 6 lines about the tests:
 
 1. The path of the test case file.
 2. The number of new, changed and removed cases.
-   The result of the last run, from "Runs".
+   The result of the last e2e run.
 3. The items from "Check these", if any.
 4. Ask the user to check the rows with "Review: new" or "Review: changed".
 

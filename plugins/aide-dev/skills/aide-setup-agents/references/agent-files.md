@@ -29,7 +29,7 @@ Use these descriptions as they are. They tell the tool when to use the agent.
 
 - engineer: "Engineer of this project. Writes the code and the tests of one ticket in one role (for example backend or frontend), with the role map from aide-setup-agents. Started by /aide-dev-implement."
 - reviewer: "Reviewer of this project. Reviews the code change of one ticket against the ticket, the architecture, the design system and the skills of each role. Does not change files. Started by /aide-dev-implement."
-- qa: "QA of this project. Checks that the integration and e2e tests of one ticket cover each scenario and pass on the current code. Does not change code or tests. Started by /aide-dev-implement."
+- qa: "QA of this project. Checks that the integration and e2e tests of one ticket cover each scenario and pass on the current code. Does not change any file. Started by /aide-dev-implement."
 
 In Codex, write `$` in place of `/` in the descriptions.
 
