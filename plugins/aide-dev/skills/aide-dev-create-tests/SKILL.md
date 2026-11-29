@@ -22,7 +22,7 @@ This skill works in Claude Code and in Codex.
    Then end your turn and wait for the answer. Do not pick an option for the user.
 2. This file writes skill names in the Claude Code form, for example `/aide-create-spec`.
    In Codex, write `$` in place of `/`, for example `$aide-create-spec`.
-   A plugin skill can show with the plugin name first, for example `/aide:aide-create-spec`. Use the name from the skill list of the tool.
+   A plugin skill can show with the plugin name first, for example `/aide:aide-create-spec` or `/aide-dev:aide-dev-code`. Use the name from the skill list of the tool.
 3. The project instructions file is `CLAUDE.md` in Claude Code and `AGENTS.md` in Codex.
    If the project has both files, use both.
 
@@ -62,6 +62,7 @@ Apply it to every test case and to each report to the user.
 2. Use the values of the case. Check each result in "Then", nothing less.
 3. When the test exists, set "Code" to "yes". Put the path of the test file in "Test code".
 4. If a test fails, fix the code. Change the case only if the user agrees that the case is wrong.
+5. After each run of the e2e or integration tests of the ticket, add a row in "Runs". Read `references/runs.md`.
 
 ## Step 5: Tell the user
 
@@ -69,6 +70,7 @@ At the end of your work on the ticket, write max 6 lines about the tests:
 
 1. The path of the test case file.
 2. The number of new, changed and removed cases.
+   The result of the last run, from "Runs".
 3. The items from "Check these", if any.
 4. Ask the user to check the rows with "Review: new" or "Review: changed".
 

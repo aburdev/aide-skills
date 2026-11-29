@@ -41,7 +41,7 @@ Write only about the tool you run in. Do not name the other tool, its folder or 
 
 ## Step 2: Check what is there
 
-1. Look for `aide-*` folders in the skills folder of the project. See "Claude Code and Codex".
+1. Look in the skills folder of the project for the skills of this plugin: the `aide-*` folders next to this skill. See "Claude Code and Codex".
 2. If there are none, go to step 3.
 3. If there are some, ask the user:
    - Update: replace them with the skills of this plugin. Changes made to them in the project are lost.
@@ -58,7 +58,7 @@ Write only about the tool you run in. Do not name the other tool, its folder or 
 4. If the tool cannot ask for approval, or the user does not approve, give the user the full command in a code block.
    Tell the user to run it in a terminal, then run this skill again. Stop.
 5. If there is no `bash` (for example on Windows without Git Bash), do the work of the script with the shell you have:
-   copy each `aide-*` folder next to this skill, except `aide-install`, to the skills folder of the project.
+   copy each `aide-*` folder next to this skill, except this skill, to the skills folder of the project.
    Skip folders that are there, unless the user chose "Update".
 6. If the script fails for another reason, show the error in one line. Stop.
 7. Do not commit. The user decides when to commit.

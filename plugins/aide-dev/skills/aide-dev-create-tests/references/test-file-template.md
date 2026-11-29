@@ -8,6 +8,7 @@ The AI writes it during implementation, before the test code.
 1. Max 15 test cases.
 2. "Check these": max 5 items. "Not covered": max 5 items.
 3. One table per scenario. One row per test case.
+4. "Runs": max 5 rows.
 
 ## Template
 
@@ -33,6 +34,11 @@ Test code: -
 
 - <Rule or data that has no e2e case, and why. Example: "Other wrong values for hours: unit level.">
 
+## Runs
+
+| Time | Code state | Tests | Command | Result |
+|------|------------|-------|---------|--------|
+
 ## Changes
 
 | Date | Case | Change | Why |
@@ -50,7 +56,8 @@ Test code: -
    - "ok": the user checked the case.
    - "changed": the AI changed the case. The user must check it.
 6. Not covered: Delete the section if everything has an e2e case.
-7. Changes: One row for each changed or removed case. New cases need no row, "Review: new" shows them.
+7. Runs: the proof that the tests ran. See `runs.md`.
+8. Changes: One row for each changed or removed case. New cases need no row, "Review: new" shows them.
    The newest row goes at the top. Never delete a row. If there are no changes yet, keep the empty table.
 
 ## Example
@@ -87,6 +94,13 @@ Test code: e2e/hours/log-hours.spec.ts
 ## Not covered
 
 - Other wrong values for hours (0, negative, 2.33): unit level. The rule is one check of the value.
+
+## Runs
+
+| Time | Code state | Tests | Command | Result |
+|------|------------|-------|---------|--------|
+| 2026-11-24 14:05 | 3f9a1c22b7e0 | e2e | `npx playwright test e2e/hours` | 4 passed |
+| 2026-11-24 13:58 | 3f9a1c22b7e0 | integration | `dotnet test tests/Api.Tests --filter F3-T1` | 6 passed |
 
 ## Changes
 
