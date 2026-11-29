@@ -1,12 +1,17 @@
 {
   "name": "aide-skills",
-  "description": "The aide plugin: spec-driven skills for Claude Code.",
+  "description": "The aide plugins: spec-driven skills and dev agents for Claude Code.",
   "owner": { "name": "Avram Burdev" },
   "plugins": [
     {
       "name": "aide",
-      "source": "./",
-      "description": "Spec-driven skills: interview, system spec, feature specs with Gherkin, tickets, architecture and e2e test contracts."
+      "source": "./plugins/aide",
+      "description": "Spec-driven skills: interview, system spec, feature specs with Gherkin, tickets, architecture, design system and UI mockups."
+    },
+    {
+      "name": "aide-dev",
+      "source": "./plugins/aide-dev",
+      "description": "Dev skills and agents for aide projects: engineer, reviewer and QA agents that fit the stack and the team's skills, and e2e test contracts."
     }
   ]
 }

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Copy the aide skills into a project, for one tool.
+# Copy the skills of one aide plugin into a project, for one tool.
 #
 #   install.sh --tool codex|claude [--force] <project folder>
 #   install.sh --link <project folder>
@@ -9,9 +9,11 @@
 #   The script writes real files, not links, so the project works on macOS, Linux and Windows.
 #   The team commits the folder.
 # --force  Replace aide skills that are already in the project. Changes made to them are lost.
-# --link   For the development of the aide skills: both folders get absolute links to this repo.
+# --link   For the development of the aide skills: both folders get absolute links to the skills
+#          of all plugins in this repo (plugins/*/skills).
 #
-# The aide-install skill itself is not copied.
+# The install skill that holds this script (for example aide-install) is not copied or linked.
+# The source of this script is shared/scripts/install.sh. Each plugin has a copy in its install skill.
 
 set -euo pipefail
 
@@ -46,12 +48,20 @@ else
 fi
 [ -d "$project" ] || { echo "No such folder: $project" >&2; exit 1; }
 
-skills_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+install_skill_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+skills_dir="$(dirname "$install_skill_dir")"
 project="$(cd "$project" && pwd)"
 
 case "$skills_dir/" in
   "$project"/*) echo "The project folder contains the aide skills. Choose another project." >&2; exit 1 ;;
 esac
+
+# Copy: the skills of this plugin. Link: the skills of all plugins next to this plugin.
+if [ "$link" -eq 1 ]; then
+  sources=("$(dirname "$(dirname "$skills_dir")")"/*/skills/aide-*/)
+else
+  sources=("$skills_dir"/aide-*/)
+fi
 
 installed=0
 skipped=0
@@ -86,10 +96,10 @@ fi
 
 for dir in "${dirs[@]}"; do
   mkdir -p "$dir"
-  for src in "$skills_dir"/aide-*/; do
+  for src in "${sources[@]}"; do
     src="${src%/}"
     name="$(basename "$src")"
-    [ "$name" = "aide-install" ] && continue
+    [ -f "$src/scripts/install.sh" ] && continue
     if [ "$link" -eq 1 ]; then
       place "$dir/$name" "$src" link
     else
