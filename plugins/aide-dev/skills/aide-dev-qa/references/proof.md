@@ -1,42 +1,33 @@
 # Proof
 
-The "Runs" table of the test case file is the proof that the tests ran.
-The engineer adds a row after each run. QA adds a row after each run that QA does.
+The test proof is the integration and e2e lines from the engineer reports. The task gives them.
+`/aide-dev-implement` copies them from the newest engineer report of each role.
+One line looks like this: "integration: `<command>` -> 6 passed. Code state: 3f9a1c22b7e0."
 
 ## Code state
 
 The code state is a short ID of the code in the work tree, with the changes that are not committed.
 The same code gives the same ID. A change to any code file gives a new ID.
-Files in `specs/`, `architecture/` and `design/` do not count, so a new row in "Runs" does not change the ID.
+Files in `specs/`, `architecture/` and `design/` do not count.
 
 1. Get it with `bash <folder of this skill>/scripts/code-state.sh`.
-2. If there is no `bash`, write "-" as the code state. A row with "-" is never valid proof.
+2. If there is no `bash`, the code state is "-". Then no proof is valid.
 
 ## Valid proof
 
-The proof for one kind of test (e2e or integration) is valid if all of these are true:
+Check each role of the proof, and each kind of test of that role (integration, e2e).
+The proof for one kind of test is valid if all of these are true:
 
-1. The newest row of this kind has the current code state.
+1. The newest line of this kind has the current code state. A line with "-" is never valid.
 2. The result has no failed tests and no skipped tests.
 3. The command runs all tests of this ticket of this kind, not a smaller part.
    If the command filters the tests, check that the filter matches all of them.
 
 If one of these is not true, the proof is not valid. Then run the tests, if you can.
+If the task gives no line for a kind of test, there is no proof for it.
 
-## Add a row
+## Rules
 
-1. Get the code state just before the run.
-2. Time: date and time in the local time zone, for example "2026-11-24 14:05".
-3. Tests: "e2e" or "integration". If one command runs both, write "e2e, integration".
-4. Command: the exact command, so a human can run it again.
-5. Result: the numbers from the test output, for example "4 passed" or "3 passed, 1 failed".
-6. Put the newest row at the top. Keep max 5 rows. Delete the oldest row.
-7. Never write a row for a run that you did not do.
-8. If the file has no "Runs" section, add it above "Changes":
-
-```markdown
-## Runs
-
-| Time | Code state | Tests | Command | Result |
-|------|------------|-------|---------|--------|
-```
+1. Use only the lines from the task. Do not look for proof in files.
+2. Do not change any file. Do not write a run or a result to a file.
+3. Never trust a result that has no command or no code state.

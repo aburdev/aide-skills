@@ -53,16 +53,15 @@ These skills are not steps of the flow. They are in the plugin `aide-dev`. The A
   It sends findings back to the engineer, max 3 reviews and 3 QA runs. The agents cannot ask the user, so it asks for them.
   It does not commit. If the tool cannot start agents, it does the work of each agent itself.
 - `aide-dev-code`: the steps of the engineer for one ticket in one role. It loads the skills and the references of the role,
-  writes code and tests, and records each test run. It changes only the folders of its role. A change for another role goes under "Needs".
+  writes code and tests, and writes each test run with the code state in its report. It changes only the folders of its role. A change for another role goes under "Needs".
 - `aide-dev-review`: the steps of the reviewer. It checks the change against the ticket, the architecture, the design and the skills of each role.
   Findings with a severity (blocker, major, minor). It does not change files.
 - `aide-dev-qa`: the steps of QA. Focus on integration and e2e tests: each scenario has a test, and each test passes.
-  If the "Runs" table of the test case file has valid proof for the current code, it does not run the tests again.
-  Else it runs them if it can, or reports "not verified". It changes no code and no tests, only adds rows in "Runs".
+  If the task gives valid test proof from the engineer reports for the current code, it does not run the tests again.
+  Else it runs them if it can, or reports "not verified". It changes no files.
 - `aide-dev-create-tests`: the AI keeps a short contract of the e2e tests of one ticket, as "Given, When, Then" tables.
   Output: `tasks/tests/<ticket file name>` in the feature folder. The AI changes the file before the test code
   and logs each changed or removed case, so the user sees what is tested without reading code. E2e only, no unit tests.
-  The "Runs" table holds the last test runs with the code state, as proof for QA.
   It can also check if the test code still matches the test cases.
 
 ## Dev agents
@@ -107,7 +106,7 @@ specs/
         overview.md                list of tickets with links (aide-create-tickets)
         F3-T1-log-hours-for-a-day.md   one file per ticket, only for local tickets
         tests/
-          F3-T1-log-hours-for-a-day.md e2e test cases and test runs of one ticket (aide-dev-create-tests, during implementation)
+          F3-T1-log-hours-for-a-day.md e2e test cases of one ticket (aide-dev-create-tests, during implementation)
 architecture/
   architecture.md                  architecture (aide-architecture)
   code-structure.md                modules, layers, dependency rules (aide-architecture)
@@ -152,7 +151,7 @@ design/
   After you change the shared file, copy it to each skill.
 - `shared/scripts/install.sh`: the source of the install script. `aide-install` and `aide-dev-install` have a copy in `scripts/`.
   After you change the shared file, copy it to both.
-- `shared/scripts/code-state.sh`: the source of the code state script. `aide-dev-create-tests` and `aide-dev-qa` have a copy in `scripts/`.
+- `shared/scripts/code-state.sh`: the source of the code state script. `aide-dev-code` and `aide-dev-qa` have a copy in `scripts/`.
   After you change the shared file, copy it to both.
 - Test project: use a project folder outside this repo, so this CLAUDE.md does not load there.
   In it, `.claude/skills/<name>` (Claude Code) and `.agents/skills/<name>` (Codex) are symlinks to `plugins/<plugin>/skills/<name>`.

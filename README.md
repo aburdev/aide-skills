@@ -38,8 +38,8 @@ Use them after the architecture. They read the files of `aide`, but you can also
 - `aide-dev-implement`: builds one ticket. The engineer writes the code once for each role, the reviewer reviews it,
   QA checks the integration and e2e tests. Findings go back to the engineer until the review and QA pass. It does not commit.
 - `aide-dev-code`, `aide-dev-review`, `aide-dev-qa`: the steps of each agent. You can also run them by hand.
-- `aide-dev-create-tests`: the AI uses it during implementation to keep a short list of the e2e test cases of one ticket,
-  and the last test runs. QA does not run the tests again if they already ran on the same code.
+- `aide-dev-create-tests`: the AI uses it during implementation to keep a short list of the e2e test cases of one ticket.
+  The engineer reports each test run with the code state. QA does not run the tests again if they already ran on the same code.
 
 - `aide-dev-install`: copies the `aide-dev` skills into your project, so your team can commit them.
 

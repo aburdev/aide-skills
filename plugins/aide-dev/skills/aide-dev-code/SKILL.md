@@ -1,6 +1,6 @@
 ---
 name: aide-dev-code
-description: Write the code of one ticket in one role (for example backend, frontend or iOS), as the engineer of the project. It follows the role map from aide-setup-agents, the architecture, the design system and the skills of the role, writes the tests and records each test run. Use when the aide-dev-engineer agent builds or fixes a ticket, or when the user says "write the code for F3-T1 as backend". Normally started by /aide-dev-implement. Not part of the spec flow.
+description: Write the code of one ticket in one role (for example backend, frontend or iOS), as the engineer of the project. It follows the role map from aide-setup-agents, the architecture, the design system and the skills of the role, writes the tests and reports each test run with the code state. Use when the aide-dev-engineer agent builds or fixes a ticket, or when the user says "write the code for F3-T1 as backend". Normally started by /aide-dev-implement. Not part of the spec flow.
 license: Apache-2.0
 ---
 
@@ -84,10 +84,12 @@ The task gives you a ticket ID and a role. It can also give findings to fix.
 1. Run the build and the checks of the role, with the commands in the role map.
 2. Run the unit tests and the integration tests of the role.
 3. If you own the e2e tests and the app can run here, run the e2e tests of the ticket.
-4. After each run of e2e or integration tests, add a row in "Runs" of the test case file. Use `/aide-dev-create-tests`.
-5. If a test fails, fix the code and run it again. Do not remove or weaken a test to make it pass.
-6. If a test cannot run here (for example no database or no device), write the reason under "Tests".
-7. When you fix findings from a review or from QA, fix each one. Run the tests again.
+4. Just before each run of integration or e2e tests, get the code state: `bash <folder of this skill>/scripts/code-state.sh`.
+   If there is no `bash`, the code state is "-". Write the code state in the "Tests" line of the report.
+5. If you change code after a run of integration or e2e tests, run these tests again.
+6. If a test fails, fix the code and run it again. Do not remove or weaken a test to make it pass.
+7. If a test cannot run here (for example no database or no device), write the reason under "Tests".
+8. When you fix findings from a review or from QA, fix each one. Run the tests again.
 
 ## Step 7: Write the report
 

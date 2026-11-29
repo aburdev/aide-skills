@@ -43,6 +43,8 @@ Use the skill /aide-dev-qa.
 
 Ticket: <ticket ID>, <path of the ticket file or link>
 Roles of the change: <roles>
+Test proof from the engineers:
+<role>: <the integration and e2e lines under "Tests" of the newest engineer report of this role, as they are, or "none">
 
 <Only for a second QA:>
 Old gaps to check first:
@@ -54,3 +56,4 @@ Old gaps to check first:
 1. In Codex, write `$` in place of `/` in the skill name.
 2. Use the skill name from the skill list of the tool. A plugin skill can show as `/aide-dev:aide-dev-code`.
 3. Give an agent only the findings of its role. Leave out minor findings, unless the user asks to fix them.
+4. Test proof: copy the lines as they are. Do not change a result or a code state.
