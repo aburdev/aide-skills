@@ -15,7 +15,7 @@ Code state: <ID>
 
 | Scenario | Tests | Result | Source |
 |----------|-------|--------|--------|
-| <scenario title> | <case IDs and integration test names, or "none"> | <passed, failed, not run, or checked by hand> | <proof, run, or "-"> |
+| <scenario title, or criterion ID and text> | <case IDs and integration test names, or "none"> | <passed, failed, not run, or checked by hand> | <proof, run, or "-"> |
 
 ## Runs
 

@@ -27,6 +27,15 @@ This skill works in Claude Code and in Codex.
    If the project has both files, use both.
 4. The role map is `.claude/agents/references/aide-roles.md` in Claude Code, `.codex/agents/references/aide-roles.md` in Codex.
 
+## Technical tickets
+
+A technical ticket has an ID that starts with "A" or "U", for example "A2-T1". It comes from an improvement proposal, not from a feature.
+It has acceptance criteria (AC1, AC2) in place of scenarios, and a proposal in place of a feature spec.
+For a technical ticket, read "scenario" as "acceptance criterion" and "feature spec" as "proposal" in this skill.
+Check that the change keeps the behavior: no change to an API, a flow, the content of a screen, a message or a data rule.
+A "U" ticket can change the look (colors, sizes, focus), as its "Rule" says.
+A change of behavior in a technical ticket is a blocker.
+
 ## Rules for all text you write
 
 Read `references/writing-rules.md` before you write anything.
@@ -52,9 +61,11 @@ The task gives you a ticket ID and the change: a base commit, or a list of files
 
 ## Step 3: Read the ticket
 
-1. Find the ticket in `specs/feature/*/tasks/<ticket ID>-*.md`. If the tickets are in a ticket system, use the link in `tasks/overview.md` of the feature.
+1. Find the ticket file `<ticket ID>-*.md` in `specs/feature/*/tasks/`, `architecture/tasks/` or `design/tasks/`.
+   If the tickets are in a ticket system, use the link in `overview.md` of that tasks folder.
 2. Read the ticket: goal, "Out" line and all scenarios. Read the rules of the feature spec.
-3. Read the test case file `tasks/tests/<ticket file name>` of the feature, if it exists.
+   For a technical ticket, read the "Rule" of the ticket and the proposal.
+3. Read the test case file `tests/<ticket file name>` in the tasks folder of the ticket, if it exists.
 
 ## Step 4: Review
 

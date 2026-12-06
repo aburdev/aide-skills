@@ -1,6 +1,6 @@
 ---
 name: aide-dev-create-tests
-description: Keep a human-readable contract of the end-to-end (e2e) tests of one ticket, as simple "Given, When, Then" tables in a Markdown file in the feature's tasks/tests folder. Use during implementation, each time you write, change or remove e2e tests for a ticket, before you change the test code. Also use when the user asks "which cases are tested", "what did you change in the tests" or "check the tests against the test cases". The user reads this file instead of the test code to see what is covered and what the AI changed. E2e only, no unit tests. Not part of the spec flow.
+description: Keep a human-readable contract of the end-to-end (e2e) tests of one ticket, as simple "Given, When, Then" tables in a Markdown file in the tests folder next to the ticket. Use during implementation, each time you write, change or remove e2e tests for a ticket, before you change the test code. Also use when the user asks "which cases are tested", "what did you change in the tests" or "check the tests against the test cases". The user reads this file instead of the test code to see what is covered and what the AI changed. E2e only, no unit tests. Not part of the spec flow.
 license: Apache-2.0
 ---
 
@@ -39,17 +39,20 @@ Apply it to every test case and to each report to the user.
 ## Step 2: Find the ticket
 
 1. Use the ticket you implement. If you do not know which one, ask the user for the ticket ID.
-2. Find the ticket file in `specs/feature/*/tasks/<ticket ID>-*.md`.
-   If the tickets are in a ticket system, use the link in `tasks/overview.md` of the feature.
+2. Find the ticket file `<ticket ID>-*.md` in `specs/feature/*/tasks/`, `architecture/tasks/` or `design/tasks/`.
+   If the tickets are in a ticket system, use the link in `overview.md` of that tasks folder.
 3. Read the ticket: goal, "Out" line and all scenarios.
 4. Read the feature spec: rules and data. The rules give the limits for the boundary cases.
+   A technical ticket keeps the behavior, so it usually needs no new e2e cases.
+   Write cases for it only if it adds tests for the current behavior. Use the acceptance criteria in place of scenarios.
 5. If there is no ticket, ask the user what the tests must cover. Use the feature ID and "T0" as the ticket ID.
 
 ## Step 3: Write or update the test cases
 
 1. Read `references/test-case-rules.md`.
-2. The file is `tasks/tests/<name of the ticket file>` in the feature folder,
-   for example `specs/feature/F3-log-daily-hours/tasks/tests/F3-T1-log-hours-for-a-day.md`.
+2. The file is `tests/<name of the ticket file>` in the tasks folder of the ticket,
+   for example `specs/feature/F3-log-daily-hours/tasks/tests/F3-T1-log-hours-for-a-day.md`
+   or `architecture/tasks/tests/A2-T1-move-billing-rules.md`.
 3. If the file does not exist, read `references/test-file-template.md` and write it. Set "Review" to "new" in each row.
 4. If the file exists, follow the change rules in `references/contract.md`.
 5. Do this before you write or change the test code.

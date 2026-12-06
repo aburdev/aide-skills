@@ -27,6 +27,16 @@ This skill works in Claude Code and in Codex.
    If the project has both files, use both.
 4. The role map is `.claude/agents/references/aide-roles.md` in Claude Code, `.codex/agents/references/aide-roles.md` in Codex.
 
+## Technical tickets
+
+A technical ticket has an ID that starts with "A" or "U", for example "A2-T1". It comes from an improvement proposal, not from a feature.
+It has acceptance criteria (AC1, AC2) in place of scenarios, and a proposal in place of a feature spec.
+For a technical ticket, read "scenario" as "acceptance criterion" and "feature spec" as "proposal" in this skill.
+QA of a technical ticket checks two things:
+
+1. AC1: all integration and e2e tests of the roles of the change pass, not only the tests of the ticket.
+2. Each other criterion is met. Check it with a test, a command or by reading the code. Write how you checked it.
+
 ## Rules for all text you write
 
 Read `references/writing-rules.md` before you write anything.
@@ -43,9 +53,11 @@ Apply it to the report.
 
 ## Step 2: Read the ticket and the tests
 
-1. Find the ticket in `specs/feature/*/tasks/<ticket ID>-*.md`. If the tickets are in a ticket system, use the link in `tasks/overview.md` of the feature.
+1. Find the ticket file `<ticket ID>-*.md` in `specs/feature/*/tasks/`, `architecture/tasks/` or `design/tasks/`.
+   If the tickets are in a ticket system, use the link in `overview.md` of that tasks folder.
 2. Read all scenarios of the ticket.
-3. Read the test case file `tasks/tests/<ticket file name>` of the feature. It lists the e2e cases.
+3. Read the test case file `tests/<ticket file name>` in the tasks folder of the ticket. It lists the e2e cases.
+   A technical ticket often has no test case file. This is not a gap.
 4. Find the e2e tests in the code: search for the case IDs, for example "F3-T1-C".
 5. Find the integration tests of the ticket: search the test folders of each role for the ticket ID.
 

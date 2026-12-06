@@ -3,7 +3,7 @@
 A small spec-driven framework, built as skills for Claude Code and Codex.
 The repo has two plugins for both tools. The repo root is the marketplace root.
 
-- `aide` (`plugins/aide/`): the functional part, the technical part and the design part of the flow, and `aide-install`.
+- `aide` (`plugins/aide/`): the functional part, the technical part and the design part of the flow, `aide-adopt-codebase` and `aide-install`.
 - `aide-dev` (`plugins/aide-dev/`): the development skills, the dev agents setup and `aide-dev-install`.
 
 A user can install `aide` alone. `aide-dev` reads the files that `aide` writes (`specs/`, `architecture/`, `design/`),
@@ -28,6 +28,8 @@ The flow has three parts. They are separate.
 4. `aide-create-tickets`: splits one confirmed feature into small functional tickets (1 to 8 per feature).
    Each ticket is one business capability with 1 to 6 scenarios. Output: `tasks/overview.md` in the feature folder, plus one file per ticket (local)
    or items created directly in the ticket system (JIRA, GitLab, GitHub, Azure DevOps). The user picks one.
+   Scenarios with the tag `@built` already work in the code. They go in no ticket.
+   It also makes technical tickets, but only after step 5: see "Existing code".
 5. `aide-architecture`: tech stack and system design for the whole system. Output: `architecture/architecture.md`
    (short, for the human) and detail files with high-level rules for the AI agents that write the code:
    code structure, interfaces, data model (only with a database) and conventions. The rules follow the chosen stack.
@@ -43,6 +45,23 @@ Design part (runs any time after step 2):
   per state and screen size, plus visual sheets of the components they use. It uses only the tokens and components of the design system.
   It checks each screen with a screenshot and fixes it. Optional PNG export with `scripts/export-png.sh` (needs a Chromium-based browser).
   The frontend engineer opens `design/ui/index.html` in a browser.
+
+## Existing code (brownfield)
+
+- `aide-adopt-codebase` (plugin `aide`): brings a project with existing code into the flow. It scans the code and the docs one time
+  and writes three scan files: `specs/codebase-scan.md` (functional, business words only), `architecture/codebase-scan.md` (technical)
+  and `design/codebase-scan.md` (UI, only with a UI). Then it runs `aide-create-spec`, `aide-architecture` and `aide-create-design-system`.
+  It does not write their files itself, so each format has one source. It never changes the code.
+- Each of the three skills has `references/existing-code.md`. With existing code, it reads only the scan file in its own folder
+  and describes the system as it is: features with status "built", rules "(found in code)", tokens from the code.
+- `aide-create-feature`: for a "built" feature, it writes the behavior after the change and tags each scenario that already works with `@built`.
+- `aide-architecture` and `aide-create-design-system` also write proposals: `architecture/improvements.md` (IDs A1, A2)
+  and `design/improvements.md` (IDs U1, U2). The files describe the code as it is. A rule changes only when the user accepts a proposal.
+  Design proposals have a kind: technical (same flows and content, only the code or the look) or functional (goes to the feature spec).
+- Technical tickets: `aide-create-tickets <proposal ID>` splits one accepted proposal into tickets `A1-T1`, `U1-T1`
+  in `architecture/tasks/` or `design/tasks/`. A technical ticket keeps the behavior. It has acceptance criteria (AC1, AC2) in place of scenarios.
+  AC1 is always "The behavior does not change. All existing tests pass."
+- The dev skills find a ticket in `specs/feature/*/tasks/`, `architecture/tasks/` or `design/tasks/`, and handle both kinds.
 
 ## Development skills
 
@@ -99,6 +118,7 @@ One folder per feature. Later skills add more files to it, for example test case
 ```
 specs/
   spec.md                          system spec (aide-create-spec)
+  codebase-scan.md                 functional scan of existing code (aide-adopt-codebase)
   feature/
     F3-log-daily-hours/
       spec.md                      feature spec (aide-create-feature)
@@ -113,12 +133,21 @@ architecture/
   interfaces.md                    API rules, API groups, events, external systems (aide-architecture)
   data-model.md                    entities and owner modules, only with a database (aide-architecture)
   conventions.md                   errors, validation, security, tests, libraries (aide-architecture)
+  codebase-scan.md                 technical scan of existing code (aide-adopt-codebase)
+  improvements.md                  proposals A1, A2 for existing code (aide-architecture)
+  tasks/
+    overview.md                    technical tickets of the accepted proposals (aide-create-tickets)
+    A1-T1-move-billing-rules.md    one file per technical ticket, only for local tickets
 design/
   design-system.md                 summary of the design system (aide-create-design-system)
   foundations.md                   tokens: color, type, spacing, layout, shape, elevation, motion, icons
   components.md                    components, variants, states, rules
   patterns.md                      navigation, screen types, forms, feedback, content
+  codebase-scan.md                 UI scan of existing code (aide-adopt-codebase)
+  improvements.md                  proposals U1, U2 for the existing UI (aide-create-design-system)
+  tasks/                           technical tickets of design proposals, same form as architecture/tasks/
   references/                      mood board images (the user adds them)
+    current/                       screenshots of the existing UI (the user adds them)
     analysis.md                    notes on each image, direction, conflicts
   ui/
     index.html                     gallery of all screens and components (aide-create-ui-design)
@@ -166,6 +195,7 @@ design/
   `aide-dev-code`, `aide-dev-review` and `aide-dev-qa` have the same line and one more item about the role map,
   `aide-dev-implement` has the same line and three more items about the agent files, how to start an agent and what to do without agents,
   `aide-setup-agents` has the same line and three more items about the skills folder, the agent folder and the sandbox,
+  `aide-adopt-codebase` has the same line and one more item about how to run another skill,
   `aide-install` and `aide-dev-install` have one more item about the skills folder, the sandbox and the plugin).
 - The plugin name in item 2 of the section: `/aide:aide-create-spec` in `aide` skills, `/aide:aide-create-spec` or `/aide-dev:aide-dev-code` in `aide-dev` skills.
 - The dev agents run without the user. A skill that an agent uses must not ask the user when it runs as an agent.
@@ -181,5 +211,6 @@ design/
 - Specs always go to separate Markdown files (`aide-create-spec` writes `specs/spec.md` by default).
   The user asks for changes in the chat, and the skill applies them to the file.
 - Skills do not change tickets unless the user tells them to.
+- No skill changes the code of the user project, except the dev skills during implementation.
 - Do not put links or names of source sites in skill files. Write the rules only.
   The standard names "ASD-STE100" and "WCAG 2.2" are allowed.

@@ -85,8 +85,8 @@ Out:
 9. Constraints: Only rules that come from the business. A technical choice is not a constraint,
    unless the business requires it ("We must use the company Microsoft login").
 10. Features: Follow `feature-split.md`. The table is the plan for `aide-create-feature`.
-    Status values: "todo" (no feature spec yet), "draft" (feature spec written), "confirmed" (user confirmed it).
-    `aide-create-spec` sets every feature to "todo". `aide-create-feature` changes it later.
+    Status values: "built" (in the code, no feature spec yet), "todo" (no feature spec yet), "draft" (feature spec written), "confirmed" (user confirmed it).
+    `aide-create-spec` sets every feature to "todo", or to "built" if the code already has it. `aide-create-feature` changes it later.
 11. Open questions: Only real questions that are not answered. Give each one an owner.
 
 ## What does not go in the spec

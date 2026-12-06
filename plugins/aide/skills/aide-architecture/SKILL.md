@@ -14,6 +14,7 @@ The input is the functional spec. The output is:
 
 1. `architecture/architecture.md`: a short file that a human can review in 10 minutes.
 2. Detail files in `architecture/` with the rules for the agents. They stay high level: no class names, no request bodies, no full column lists.
+3. `architecture/improvements.md`: proposals to improve the code. Only if the system already has code.
 
 This is the first technical step. The functional files (system spec, feature specs, tickets) are the input.
 Never change them. If you find a problem in them, report it in the architecture file.
@@ -43,7 +44,9 @@ Apply it to every question, status update and to each architecture file.
 3. Read all feature specs in `specs/feature/*/spec.md`. They give details: rules, data, quality needs.
 4. If some features have no feature spec yet, tell the user in one line. You can continue with the system spec.
 5. If the system already has code, look at it. Find the stack, the main parts, the code structure and how it is deployed.
-6. If the folder `architecture/` already has files, ask the user: update them, or stop.
+6. If the system already has code, read `references/existing-code.md`. Follow it in each next step.
+   If `architecture/codebase-scan.md` exists, use it. The skill `/aide-adopt-codebase` writes it.
+7. If the folder `architecture/` already has architecture files (not only `codebase-scan.md`), ask the user: update them, or stop.
 
 ## Step 2: Choose the mode
 
@@ -100,6 +103,12 @@ Keep this list to yourself. It is the base for your questions and choices.
 4. Keep the level of detail in `structure-rules.md`. Set boundaries and the approach, not the design of each class.
 5. Use the same module, entity and layer names in all files.
 
+## Step 7b: Write the improvements (existing code only)
+
+1. Read `references/improvements.md`.
+2. Check the code against the rules of the detail files and against `references/structure-rules.md`.
+3. Write each real problem as a proposal in `architecture/improvements.md`.
+
 ## Step 8: Write the architecture file
 
 1. Always write the architecture to a separate Markdown file: `architecture/architecture.md` in the project root, unless the user gives another path.
@@ -118,6 +127,7 @@ Do not copy the architecture into the chat. Write only this, in max 12 lines:
 2. The tech stack in one line.
 3. The code structure style in one line.
 4. The items from "Check these" and "Conflicts".
+   If the system has code: the number of proposals in `improvements.md`, and the high priority ones in one line each.
 5. Say that the detail files are mostly rules for the AI agents. A technical user should review `code-structure.md`.
 6. Ask: "Read the files and tell me what to change."
 
@@ -129,6 +139,7 @@ Do not copy the architecture into the chat. Write only this, in max 12 lines:
 4. Keep the decision IDs stable. A new decision gets the next free ID.
 5. Keep "Check these" and "Conflicts" up to date after each change.
 6. When the user confirms, set "Status: confirmed (<today's date>)" in `architecture.md`.
+7. If the user accepts, rejects or changes a proposal, follow "Accept a proposal" in `references/improvements.md`.
 
 ## Step 11: Add the rules to the project
 
@@ -141,7 +152,9 @@ The agents follow the architecture only if the project tells them to. Do this on
 ## Step 12: Next step
 
 Tell the user the next step in one line:
-"The architecture is ready. Next: build the reference slice, then plan the technical work for each ticket."
+
+1. If `improvements.md` has proposals with the status "proposed": "Next: read `architecture/improvements.md` and tell me which proposals to accept. Then run `/aide-create-tickets <proposal ID>`."
+2. Else: "The architecture is ready. Next: build the reference slice, then plan the technical work for each ticket."
 
 ## Language
 

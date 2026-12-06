@@ -39,6 +39,8 @@ Apply it to every question, status update and to the spec.
    If the user has only a short idea, suggest `/aide-interview-me` first. Continue only if the user says so.
 4. If the system already has code, look at it only to see what the system already does.
    Keep it short. Do not describe the code in the spec.
+5. If `specs/codebase-scan.md` exists, use it as the input in place of the brief.
+   Read `references/existing-code.md` and follow it in each next step.
 
 ## Step 2: Fill the gaps
 

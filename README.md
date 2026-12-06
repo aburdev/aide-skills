@@ -10,7 +10,7 @@ A small spec-driven framework, built as skills for Claude Code and Codex. This r
 1. `aide-interview-me`: questions until the idea is clear. Output: a short brief.
 2. `aide-create-spec`: system spec and a feature list. Output: `specs/spec.md`.
 3. `aide-create-feature`: detailed spec for one feature, with Gherkin scenarios.
-4. `aide-create-tickets`: splits one feature into small functional tickets.
+4. `aide-create-tickets`: splits one feature into small functional tickets. After the architecture, it also splits an accepted improvement proposal into technical tickets.
 5. `aide-architecture`: tech stack, system design and the rules for the code (structure, interfaces, data model, conventions).
    Output: `architecture/architecture.md` and detail files in `architecture/`.
 
@@ -21,6 +21,14 @@ Design skills (any time after the system spec):
   Output: `design/design-system.md` and detail files in `design/`.
 - `aide-create-ui-design`: high-fidelity mockups of the screens of one feature, as static HTML pages, plus a sheet for each component.
   Open `design/ui/index.html` in a browser. Optional PNG export (needs Google Chrome, Chromium, Microsoft Edge or Brave).
+
+Existing code (brownfield):
+
+- `aide-adopt-codebase`: for a project that already has code. It scans the code and the docs, writes three short scan files,
+  and then runs `aide-create-spec`, `aide-architecture` and `aide-create-design-system` on them.
+  The specs, the architecture and the design system then describe the system as it is.
+  `architecture/improvements.md` and `design/improvements.md` list proposals to improve the code. You pick the proposals,
+  and `aide-create-tickets` makes technical tickets for them. Then continue with new features as usual.
 
 Other skills:
 

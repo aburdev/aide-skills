@@ -16,7 +16,7 @@ Roles: <roles of the change>
 
 | ID | Severity | Role | Where | Problem | Rule | Fix |
 |----|----------|------|-------|---------|------|-----|
-| R1 | <blocker, major or minor> | <role> | `<path>:<line>` | <what is wrong> | <file or skill, or the scenario title> | <what to change> |
+| R1 | <blocker, major or minor> | <role> | `<path>:<line>` | <what is wrong> | <file or skill, or the scenario title or criterion ID> | <what to change> |
 
 ## Problems
 

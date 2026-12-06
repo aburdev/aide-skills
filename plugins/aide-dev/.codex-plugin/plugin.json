@@ -1,6 +1,6 @@
 {
   "name": "aide-dev",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Dev skills and agents for aide projects: set up an engineer, a reviewer and a QA agent that fit the stack and the team's skills, build tickets with them and keep a readable contract of the e2e tests.",
   "author": { "name": "Avram Burdev" },
   "repository": "https://github.com/aburdev/aide-skills",
