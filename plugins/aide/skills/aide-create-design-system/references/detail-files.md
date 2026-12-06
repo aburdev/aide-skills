@@ -11,6 +11,7 @@ The detail files hold the tokens and rules that the designer and the AI agents f
 | `components.md` | Always | Rules and states of each component |
 | `patterns.md` | Always | Navigation, screen types, forms, feedback, states, content |
 | `references/analysis.md` | Only if there are images | Notes on each image, direction, conflicts |
+| `improvements.md` | Only if the product has UI code | Proposals to improve the existing UI |
 
 ## Rules for all detail files
 

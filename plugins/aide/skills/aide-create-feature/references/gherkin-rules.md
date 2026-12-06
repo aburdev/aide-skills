@@ -7,6 +7,7 @@ The scenarios define what the feature does. Developers build to them, testers te
 
 1. Put all scenarios in one `gherkin` code block in the feature spec.
 2. Start the block with `Feature: <feature name from the spec>`, and add the tag `@<ID>` on the line above it.
+   If a scenario already works in the code, add the tag `@built` on the line above the scenario. A new or changed scenario has no `@built` tag.
 3. Use English keywords: `Feature`, `Background`, `Scenario`, `Scenario Outline`, `Examples`, `Given`, `When`, `Then`, `And`.
 4. Do not use `But`. Use `And` with a clear step.
 

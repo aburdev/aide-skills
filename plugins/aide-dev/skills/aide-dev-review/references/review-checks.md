@@ -7,6 +7,7 @@ Do the checks in this order. The first checks find the problems that cost the mo
 1. Each scenario of the ticket works in the code. Follow the path of each scenario through the code.
 2. Each rule of the feature spec that the ticket uses is in the code, with the right limits.
 3. The code does not do things that the "Out" line of the ticket excludes.
+4. Technical ticket: each acceptance criterion is met, and the behavior does not change.
 
 ## 2. Security and data
 
@@ -50,7 +51,7 @@ Do the checks in this order. The first checks find the problems that cost the mo
 
 ## Severity
 
-- blocker: a scenario does not work, a security problem, or data can break. The ticket cannot be done.
+- blocker: a scenario does not work, a technical ticket changes the behavior, a security problem, or data can break. The ticket cannot be done.
 - major: a rule of the architecture, the design or a skill is broken, or a scenario has no test.
 - minor: a small problem that does not break a rule, for example a name that does not follow the naming rule.
 

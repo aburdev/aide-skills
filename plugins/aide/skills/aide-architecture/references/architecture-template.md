@@ -43,6 +43,7 @@ Input: <path of the system spec>, <number> feature specs
 - `interfaces.md`: API rules, API groups, events, external systems.
 - `data-model.md`: entities, owner modules, relations, data rules.
 - `conventions.md`: errors, validation, security, logging, tests, allowed libraries.
+- `improvements.md`: proposals to improve the existing code.
 
 ## System parts
 
@@ -80,7 +81,7 @@ flowchart LR
 ### D1: <Decision>
 
 Options: <option A>, <option B>, <option C>
-Choice: <option> (<chosen by the user or chosen by AI>)
+Choice: <option> (<chosen by the user, chosen by AI or found in code>)
 Reason: <one line>
 Consequence: <what this choice makes easy or hard later>
 
@@ -106,6 +107,7 @@ Consequence: <what this choice makes easy or hard later>
 3. Tech stack: One row per area. In guided mode, explain each technology name in a few words.
    Always add the row "Code structure" with the style from `code-structure.md`.
 4. Detail files: One line per file that exists. Delete the line of `data-model.md` if the system has no database.
+   Delete the line of `improvements.md` if the system had no code.
 5. System parts: Max 8 parts. A part is a large block: application, database, external service. Not a class or a module.
    Add a mermaid diagram only if it helps. Max 12 lines.
 6. Data storage: Use the business objects of the spec. No tables or columns here. The data model is in `data-model.md`.

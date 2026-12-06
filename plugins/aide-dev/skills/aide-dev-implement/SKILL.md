@@ -10,7 +10,7 @@ Build one ticket with the agents of the project:
 
 1. `aide-dev-engineer` writes the code and the tests, once for each role the ticket needs.
 2. `aide-dev-reviewer` reviews the change.
-3. `aide-dev-qa` checks that the integration and e2e tests cover each scenario and pass.
+3. `aide-dev-qa` checks that the integration and e2e tests cover each scenario (or acceptance criterion) and pass.
 
 You run the flow in the main session. You start the agents, read their reports and send the findings back.
 The agents cannot ask the user. You ask the user for them.
@@ -39,6 +39,13 @@ This skill works in Claude Code and in Codex.
 6. If you cannot start agents (for example the subagents are turned off), tell the user in one line.
    Then do the work of each agent yourself, one after the other, with `/aide-dev-code`, `/aide-dev-review` and `/aide-dev-qa`.
 
+## Technical tickets
+
+A technical ticket has an ID that starts with "A" or "U", for example "A2-T1". It comes from an improvement proposal, not from a feature.
+It has acceptance criteria (AC1, AC2) in place of scenarios, and a proposal in place of a feature spec.
+For a technical ticket, read "scenario" as "acceptance criterion" and "feature spec" as "proposal" in this skill.
+AC1 of each technical ticket says that the behavior does not change. Give QA the test proof of all integration and e2e tests of the roles, not only of the ticket.
+
 ## Rules for all text you write
 
 Read `references/writing-rules.md` before you write anything.
@@ -47,9 +54,11 @@ Apply it to every question, status update and to the final report.
 ## Step 1: Find the ticket
 
 1. Use the ticket ID the user gives. If there is none, ask the user for it.
-2. Find the ticket in `specs/feature/*/tasks/<ticket ID>-*.md`. If the tickets are in a ticket system, use the link in `tasks/overview.md` of the feature.
+2. Find the ticket file `<ticket ID>-*.md` in `specs/feature/*/tasks/`, `architecture/tasks/` or `design/tasks/`.
+   If the tickets are in a ticket system, use the link in `overview.md` of that tasks folder.
 3. If there is no ticket, tell the user to run `/aide-create-tickets` first. It is in the `aide` plugin. Stop.
 4. Read the ticket: goal, "Out" line and all scenarios. Read the feature spec.
+   For a technical ticket, read the "Area" line and the proposal. See "Technical tickets".
 
 ## Step 2: Check the setup
 
@@ -69,6 +78,7 @@ Apply it to every question, status update and to the final report.
 ## Step 4: Plan
 
 1. Find the roles of the ticket: the roles whose folders the scenarios need. Use the role map.
+   For a technical ticket, use the roles whose folders hold the "Area" of the ticket.
    Example: a scenario that shows new data on a screen needs the backend and the frontend.
 2. Put the roles in the "Order" of the role map.
 3. Look for questions in the ticket that change the code. Ask them now, before an agent starts.

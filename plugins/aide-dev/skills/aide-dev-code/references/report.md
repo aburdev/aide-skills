@@ -16,7 +16,7 @@ Status: <done, blocked or partial>
 
 ## Scenarios
 
-- <scenario title>: <done, partial or not in this role>
+- <scenario title, or criterion ID>: <done, partial or not in this role>
 
 ## Tests
 

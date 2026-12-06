@@ -47,6 +47,8 @@ Apply it to every question, status update and to the feature spec.
 1. From the system spec, read the parts that touch this feature: scope, roles, data, quality needs, constraints.
 2. Read the feature specs of the features this one depends on. Use the same terms and data names.
 3. If the system already has code, look at it only to see what the feature already does today. Keep it short.
+   If the feature has the status "built", the code already has it. Write the spec for the behavior after the change:
+   the behavior of today plus the change the user wants. Tag each scenario that already works with `@built`.
 4. Do not ask what you can find in the spec, the feature specs or the code.
 
 ## Step 3: Fill the gaps

@@ -27,6 +27,16 @@ This skill works in Claude Code and in Codex.
    If the project has both files, use both.
 4. The role map is `.claude/agents/references/aide-roles.md` in Claude Code, `.codex/agents/references/aide-roles.md` in Codex.
 
+## Technical tickets
+
+A technical ticket has an ID that starts with "A" or "U", for example "A2-T1". It comes from an improvement proposal, not from a feature.
+It has acceptance criteria (AC1, AC2) in place of scenarios, and a proposal in place of a feature spec.
+For a technical ticket, read "scenario" as "acceptance criterion" and "feature spec" as "proposal" in this skill.
+The ticket must not change the behavior. Do not change an API, a flow, the content of a screen, a message or a data rule.
+If the "Rule" needs such a change, stop. Write it under "Rule breaks".
+A "U" ticket can change the look (colors, sizes, focus), as its "Rule" says.
+Run all integration and e2e tests of your role, not only the tests of the ticket. They prove AC1.
+
 ## Rules for all text you write
 
 Read `references/writing-rules.md` before you write anything.
@@ -52,10 +62,11 @@ The task gives you a ticket ID and a role. It can also give findings to fix.
 
 ## Step 3: Read the ticket
 
-1. Find the ticket in `specs/feature/*/tasks/<ticket ID>-*.md`. If the tickets are in a ticket system, use the link in `tasks/overview.md` of the feature.
+1. Find the ticket file `<ticket ID>-*.md` in `specs/feature/*/tasks/`, `architecture/tasks/` or `design/tasks/`.
+   If the tickets are in a ticket system, use the link in `overview.md` of that tasks folder.
 2. Read the ticket: goal, "Out" line and all scenarios.
-3. Read the feature spec: rules and data.
-4. If the role uses the design: read the screens of the feature in `design/ui/screens/<feature folder>/`, if they exist.
+3. Read the feature spec: rules and data. For a technical ticket, read the proposal and the "Rule" of the ticket.
+4. If the role uses the design and the ticket is functional: read the screens of the feature in `design/ui/screens/<feature folder>/`, if they exist.
 5. If a scenario is not clear and the answer changes the code, do not guess. Write it under "Questions". Stop.
 6. If you must guess a small detail, guess. Write it under "Assumptions".
 

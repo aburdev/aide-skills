@@ -48,7 +48,7 @@ Feature: <Feature name>
 4. Out: Helps the developer to keep the change small. Leave out the section if nothing is near.
 5. Acceptance criteria: Copy the scenarios exactly from the feature spec. Do not change the words.
    Copy the `Background` too, if the scenarios need it.
-6. Do not add technical details. Technical tasks come after the architecture step.
+6. Do not add technical details. A functional ticket says what, not how.
 
 ## Example
 

@@ -7,7 +7,7 @@ Use these rules to split one feature into tickets.
 1. A ticket is one business capability: a group of actions that belong to the same business logic.
 2. Actions belong to the same business logic when they work on the same business object and follow the same business rules.
 3. A ticket works from start to end for the user. It is not "the screen part" or "the server part".
-   Technical parts come later, as technical tasks after the architecture step.
+   The engineer plans the technical parts of a functional ticket. Technical tickets are only for improvement proposals (`technical-tickets.md`).
 4. A ticket has 1 to 6 scenarios from the feature spec.
 5. A developer, or an AI, can build it as one code change that a human can review in one sitting.
 6. A tester, human or AI, can check it alone with its scenarios.
@@ -56,6 +56,8 @@ A feature "Account access" has these actions: log in, log out, session time limi
 ## Coverage
 
 1. Each scenario of the feature spec is in exactly one ticket. Not in zero, not in two.
+   Exception: a scenario with the tag `@built` already works in the code. It is in no ticket.
+   If all scenarios have the tag `@built`, there is nothing to build. Tell the user and make no tickets.
 2. Each rule of the feature spec has its scenario in a ticket.
 3. A ticket never has a behavior that is not in the feature spec.
    If one is needed, the feature spec is not complete. Tell the user.
@@ -78,6 +80,7 @@ A feature "Account access" has these actions: log in, log out, session time limi
 ## What is not a ticket
 
 1. Technical work: "Set up the database", "Build the API", "Write the tests", "Refactor".
+   A refactor of existing code can be a technical ticket, from an accepted improvement proposal.
 2. A part of a capability that a tester cannot check alone: "Add the hours field".
 3. One action of a pair, when the other action is in a different ticket: "Log out" alone.
 4. Documentation or deployment.

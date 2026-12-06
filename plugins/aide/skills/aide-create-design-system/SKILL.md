@@ -21,6 +21,7 @@ The input is the system spec, the feature specs and optional mood board images. 
 3. `components.md`: the rules and states of each component.
 4. `patterns.md`: navigation, screen types, forms, feedback and content rules.
 5. `references/analysis.md`: what you took from each image. Only if there are images.
+6. `improvements.md`: proposals to improve the existing UI. Only if the product already has UI code.
 
 Never change the functional files (`specs/`) or the technical files (`architecture/`).
 If you find a problem in them, report it in `design-system.md`.
@@ -51,7 +52,9 @@ Apply it to every question, status update and to each design file.
 3. Read all feature specs in `specs/feature/*/spec.md`.
 4. If some features have no feature spec yet, tell the user in one line. You can continue with the system spec.
 5. If `architecture/architecture.md` exists, read only the platforms it names (for example web app, iOS app). Ignore the stack.
-6. If the folder `design/` already has the design files, ask the user: update them, or stop.
+6. If the product already has UI code, read `references/existing-code.md`. Follow it in each next step.
+   If `design/codebase-scan.md` exists, use it. The skill `/aide-adopt-codebase` writes it.
+7. If the folder `design/` already has the design files (not only `codebase-scan.md`), ask the user: update them, or stop.
 
 ## Step 2: Find the product needs
 
@@ -112,6 +115,12 @@ Apply it to every question, status update and to each design file.
 5. Set "Status: draft" in `design-system.md`.
 6. Do the final check in `references/writing-rules.md` for each file.
 
+## Step 6b: Write the improvements (existing UI only)
+
+1. Read `references/improvements.md`.
+2. Check the UI code and the screenshots against the rules in `accessibility.md`, `ux-principles.md` and the new design files.
+3. Write each real problem as a proposal in `design/improvements.md`.
+
 ## Step 7: Tell the user
 
 Do not copy the design system into the chat. Write only this, in max 12 lines:
@@ -120,6 +129,7 @@ Do not copy the design system into the chat. Write only this, in max 12 lines:
 2. The style direction in one line.
 3. The number of images: analyzed, used and not used.
 4. The items from "Check these" and "Conflicts".
+   If the product has UI code: the number of proposals in `improvements.md`, and the high priority ones in one line each.
 5. Ask: "Read `design-system.md` first and tell me what to change."
 
 ## Step 8: Apply changes
@@ -130,6 +140,7 @@ Do not copy the design system into the chat. Write only this, in max 12 lines:
 4. If the user adds images, analyze only the new images. Add them to `analysis.md` and say what changed.
 5. Keep "Check these" and "Conflicts" up to date after each change.
 6. When the user confirms, set "Status: confirmed (<today's date>)" in `design-system.md`.
+7. If the user accepts, rejects or changes a proposal, follow "Accept a proposal" in `references/improvements.md`.
 
 ## Step 9: Add the rules to the project
 
@@ -142,7 +153,9 @@ The agents follow the design system only if the project tells them to. Do this o
 ## Step 10: Next step
 
 Tell the user the next step in one line:
-"The design system is ready. Next: run `/aide-create-ui-design <ID>` to design the screens of a feature."
+
+1. If `improvements.md` has proposals with the status "proposed": "Next: read `design/improvements.md` and tell me which proposals to accept. Then run `/aide-create-tickets <proposal ID>`."
+2. Else: "The design system is ready. Next: run `/aide-create-ui-design <ID>` to design the screens of a feature."
 
 ## Language
 

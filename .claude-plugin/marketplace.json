@@ -6,7 +6,7 @@
     {
       "name": "aide",
       "source": "./plugins/aide",
-      "description": "Spec-driven skills: interview, system spec, feature specs with Gherkin, tickets, architecture, design system and UI mockups."
+      "description": "Spec-driven skills: interview, system spec, feature specs with Gherkin, functional and technical tickets, architecture, design system, UI mockups, and adoption of an existing codebase."
     },
     {
       "name": "aide-dev",
