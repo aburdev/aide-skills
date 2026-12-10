@@ -25,8 +25,8 @@ The engineer agent works in one role at a time. The role map tells it which role
 5. References: the files to read before the work. Use only files that exist.
    - Each role: the app section of `code-structure.md`.
    - A role with an API or events: `interfaces.md`. A role that stores data: `data-model.md`.
-   - A role with a user interface: `interfaces.md` (the API it calls), `design/design-system.md`, `design/foundations.md`,
-     `design/components.md`, `design/patterns.md`, and `design/ui/screens/<feature folder>/` for the screens of the feature.
+   - A role with a user interface: `interfaces.md` (the API it calls), `aide-docs/design/design-system.md`, `aide-docs/design/foundations.md`,
+     `aide-docs/design/components.md`, `aide-docs/design/patterns.md`, and `aide-docs/design/ui/screens/<feature folder>/` for the screens of the feature.
 6. Commands: build, checks (lint, format, types), unit tests, integration tests and e2e tests.
    Take them from `conventions.md` and from the build files of the code (package files, project files, scripts).
    If you guess a command, mark it "(guess)". If there is no command yet, write "-".
@@ -34,7 +34,7 @@ The engineer agent works in one role at a time. The role map tells it which role
 
 ## Shared part
 
-1. Always read: `architecture/architecture.md`, `architecture/code-structure.md` and `architecture/conventions.md`.
+1. Always read: `aide-docs/architecture/architecture.md`, `aide-docs/architecture/code-structure.md` and `aide-docs/architecture/conventions.md`.
 2. Shared folders: folders that more than one role may change, for example a shared contract or a shared package.
    Use only folders that the architecture or the code has. If there are none, delete the line.
 3. E2e tests: one owner role, its folder and its command.

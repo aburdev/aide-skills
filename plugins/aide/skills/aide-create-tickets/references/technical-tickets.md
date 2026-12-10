@@ -7,12 +7,12 @@ A technical ticket changes the code, not the behavior. The behavior is what the 
 A "U" ticket can also change the look (colors, sizes, focus), as its proposal says. Example: split a module, move code to the right layer, use the color tokens in the UI code.
 It comes from one accepted improvement proposal:
 
-- Architecture proposals have IDs that start with "A" (A1, A2). They are in `architecture/improvements.md`.
-- Design proposals have IDs that start with "U" (U1, U2). They are in `design/improvements.md`.
+- Architecture proposals have IDs that start with "A" (A1, A2). They are in `aide-docs/architecture/improvements.md`.
+- Design proposals have IDs that start with "U" (U1, U2). They are in `aide-docs/design/improvements.md`.
 
 ## Step T1: Find the proposal
 
-1. If there is no `architecture/architecture.md`, tell the user to run `/aide-architecture` first. Stop.
+1. If there is no `aide-docs/architecture/architecture.md`, tell the user to run `/aide-architecture` first. Stop.
 2. If the user gives a proposal ID, use that proposal.
 3. If not, list the accepted proposals with "Tickets: -". Suggest the one with the highest priority. Ask the user to confirm it.
 4. If the proposal has status "proposed", tell the user to accept it first:
@@ -24,8 +24,8 @@ It comes from one accepted improvement proposal:
 ## Step T2: Read the context
 
 1. Read the proposal: problem, where, effect, change and rule.
-2. "A" proposal: read `architecture/code-structure.md`, `architecture/conventions.md` and each file that the "Rule" line names.
-3. "U" proposal: read `design/foundations.md`, `design/components.md` and each file that the "Rule" line names.
+2. "A" proposal: read `aide-docs/architecture/code-structure.md`, `aide-docs/architecture/conventions.md` and each file that the "Rule" line names.
+3. "U" proposal: read `aide-docs/design/foundations.md`, `aide-docs/design/components.md` and each file that the "Rule" line names.
 4. Read the code in "Where". Read only enough to split the work.
 5. Find the tests that cover the code in "Where". Use the test folders and the test names.
 
@@ -58,8 +58,8 @@ A technical ticket has no Gherkin scenarios. It has a checklist of acceptance cr
 
 ## Where the files go
 
-1. "A" tickets go in `architecture/tasks/`. "U" tickets go in `design/tasks/`.
-2. Name each ticket file `<ticket ID>-<short-name>.md`, for example `architecture/tasks/A2-T1-move-billing-rules.md`.
+1. "A" tickets go in `aide-docs/architecture/tasks/`. "U" tickets go in `aide-docs/design/tasks/`.
+2. Name each ticket file `<ticket ID>-<short-name>.md`, for example `aide-docs/architecture/tasks/A2-T1-move-billing-rules.md`.
 3. The folder has one `overview.md` for all proposals of the folder. Each proposal has its own section and status.
 4. If `overview.md` already exists, add or update only the section of this proposal.
 5. In step 6a and step 6b of `SKILL.md`, the "Status" line is the status line of the proposal section.

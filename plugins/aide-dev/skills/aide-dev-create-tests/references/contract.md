@@ -23,7 +23,7 @@ Add it to `CLAUDE.md` for Claude Code and to `AGENTS.md` for Codex. If the proje
 ```markdown
 ## E2E test cases (aide)
 
-The files in `specs/feature/*/tasks/tests/`, `architecture/tasks/tests/` and `design/tasks/tests/` are the contract for e2e tests between the user and the AI.
+The files in `aide-docs/specs/feature/*/tasks/tests/`, `aide-docs/architecture/tasks/tests/` and `aide-docs/design/tasks/tests/` are the contract for e2e tests between the user and the AI.
 The user reads them instead of the test code.
 
 1. Before you write, change or remove an e2e test, use the `aide-dev-create-tests` skill.

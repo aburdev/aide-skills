@@ -62,17 +62,17 @@ The task gives you a ticket ID and a role. It can also give findings to fix.
 
 ## Step 3: Read the ticket
 
-1. Find the ticket file `<ticket ID>-*.md` in `specs/feature/*/tasks/`, `architecture/tasks/` or `design/tasks/`.
+1. Find the ticket file `<ticket ID>-*.md` in `aide-docs/specs/feature/*/tasks/`, `aide-docs/architecture/tasks/` or `aide-docs/design/tasks/`.
    If the tickets are in a ticket system, use the link in `overview.md` of that tasks folder.
 2. Read the ticket: goal, "Out" line and all scenarios.
 3. Read the feature spec: rules and data. For a technical ticket, read the proposal and the "Rule" of the ticket.
-4. If the role uses the design and the ticket is functional: read the screens of the feature in `design/ui/screens/<feature folder>/`, if they exist.
+4. If the role uses the design and the ticket is functional: read the screens of the feature in `aide-docs/design/ui/screens/<feature folder>/`, if they exist.
 5. If a scenario is not clear and the answer changes the code, do not guess. Write it under "Questions". Stop.
 6. If you must guess a small detail, guess. Write it under "Assumptions".
 
 ## Step 4: Plan the change
 
-1. Read the code near the change. Copy the pattern of the reference slice in `architecture/code-structure.md`.
+1. Read the code near the change. Copy the pattern of the reference slice in `aide-docs/architecture/code-structure.md`.
 2. Make a short plan for yourself: the files to add or change, in the layer and module that the architecture gives.
 3. Change only files in the folders of your role and in the shared folders of the role map.
 4. If the ticket needs a change in the folders of another role, do not make it. Write it under "Needs".
@@ -82,12 +82,12 @@ The task gives you a ticket ID and a role. It can also give findings to fix.
 ## Step 5: Write the code and the tests
 
 1. Write the code of the ticket. Cover each scenario of the ticket that belongs to your role.
-2. Write the unit tests and the integration tests that `architecture/conventions.md` and the skills of the role ask for.
+2. Write the unit tests and the integration tests that `aide-docs/architecture/conventions.md` and the skills of the role ask for.
 3. If your role owns the e2e tests (see "Shared" in the role map), use `/aide-dev-create-tests`.
    Write or change the test case file first. Then write the e2e test code.
 4. Name each integration test of a scenario with the ticket ID, for example "F3-T1 member logs hours", so QA can find it.
-5. Do not change the files in `specs/`, `architecture/` or `design/`. Only `/aide-dev-create-tests` changes the test case file.
-6. Do not add a library that is not in `architecture/conventions.md`. Write it under "Questions".
+5. Do not change the files in `aide-docs/specs/`, `aide-docs/architecture/` or `aide-docs/design/`. Only `/aide-dev-create-tests` changes the test case file.
+6. Do not add a library that is not in `aide-docs/architecture/conventions.md`. Write it under "Questions".
 7. Do not commit. The user decides when to commit.
 
 ## Step 6: Check your work

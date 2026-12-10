@@ -8,7 +8,7 @@ Use the first way that works:
 
 1. A browser tool: open the screen file. Add `?frame=<frame id>` to see one frame alone, at its exact size.
    Add `&theme=dark` to see the dark theme. Take a screenshot and look at it.
-2. Many browser tools cannot work on a file from the disk. Then start a static web server in `design/ui/`
+2. Many browser tools cannot work on a file from the disk. Then start a static web server in `aide-docs/design/ui/`
    (for example `python3 -m http.server 8777 --bind 127.0.0.1`) and open `http://localhost:8777/screens/...`.
    Stop the server when you are done.
 3. If you have no browser tool, run `scripts/export-png.sh <screen file>` from the folder of this skill.
@@ -27,7 +27,7 @@ Check each frame against this list. Fix each problem, then look again. Do max 3 
 6. The frame looks like the other screens and like the component sheets.
 7. The states of one screen show the same data. They differ only where the state changes.
 8. The content is real and fits together. The messages are the same as in the scenarios.
-9. The screen fits the personality in `design/design-system.md`.
+9. The screen fits the personality in `aide-docs/design/design-system.md`.
 10. In the dark theme, nothing is lost: borders, focus rings, icons.
 
 ## Code check

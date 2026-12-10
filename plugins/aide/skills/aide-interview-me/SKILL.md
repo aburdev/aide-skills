@@ -87,7 +87,7 @@ If you need more than 20, tell the user the idea is probably too big. Suggest ho
 2. Change the brief until the user confirms it. Show only the changed lines, not the full brief each time.
 3. After the user confirms, ask where to keep it:
    - Keep it in the chat only (default).
-   - Save it to a file. The user gives the path.
+   - Save it to a file. Suggest `aide-docs/specs/brief.md`. The user can give another path.
    - Put it in a ticket. Use this only if you have a tool for the ticket system.
 4. Do not write files to the repo, and do not change tickets, unless the user tells you to.
 5. Tell the user the next step in one line:

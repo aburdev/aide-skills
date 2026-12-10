@@ -1,7 +1,7 @@
 # Improvements
 
 Use these rules to find, write and accept proposals for a better UI of an existing product.
-The file is `design/improvements.md`. Each proposal can become tickets with `/aide-create-tickets <proposal ID>`.
+The file is `aide-docs/design/improvements.md`. Each proposal can become tickets with `/aide-create-tickets <proposal ID>`.
 
 ## What to look for
 
@@ -38,7 +38,7 @@ Check the UI code and the screenshots against the design files, `accessibility.m
 ````markdown
 # <Product name>: design improvements
 
-Source: UI code and screenshots of <today's date>, `design/design-system.md`
+Source: UI code and screenshots of <today's date>, `aide-docs/design/design-system.md`
 
 ## Check these
 

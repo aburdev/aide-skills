@@ -1,6 +1,6 @@
 # Roles (aide)
 
-Written by /aide-setup-agents on <date>. Source: `architecture/architecture.md` (<status line of the file>).
+Written by /aide-setup-agents on <date>. Source: `aide-docs/architecture/architecture.md` (<status line of the file>).
 Run /aide-setup-agents again after a change of the architecture or the skills. Do not change this file by hand.
 
 The engineer works in one role at a time. This file says what each role does, where its code is, and what to read and use.
@@ -15,7 +15,7 @@ The engineer works in one role at a time. This file says what each role does, wh
 ## Shared
 
 - Order: <role 1>, <role 2>
-- Always read: `architecture/architecture.md`, `architecture/code-structure.md`, `architecture/conventions.md`
+- Always read: `aide-docs/architecture/architecture.md`, `aide-docs/architecture/code-structure.md`, `aide-docs/architecture/conventions.md`
 - Shared folders: `<folder>` (<what it holds>)
 - E2e tests: owner `<role>`, folder `<folder>`, command `<command>`
 

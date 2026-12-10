@@ -1,6 +1,6 @@
 # Image analysis
 
-Analyze each mood board image by yourself. Write short notes in `design/references/analysis.md`.
+Analyze each mood board image by yourself. Write short notes in `aide-docs/design/references/analysis.md`.
 The format is in `detail-files.md`.
 
 ## Kinds of images

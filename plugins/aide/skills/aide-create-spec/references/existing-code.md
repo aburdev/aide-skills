@@ -1,12 +1,12 @@
 # Existing code
 
-Use these rules when the system already has code and `specs/codebase-scan.md` exists.
+Use these rules when the system already has code and `aide-docs/specs/codebase-scan.md` exists.
 The skill `/aide-adopt-codebase` writes the scan. It lists what the system does today, in business words.
 
 ## Input
 
 1. Use the scan in place of the brief. Do not ask for a brief.
-2. Use only the scan in `specs/`. Do not read `architecture/codebase-scan.md` or `design/codebase-scan.md`.
+2. Use only the scan in `aide-docs/specs/`. Do not read `aide-docs/architecture/codebase-scan.md` or `aide-docs/design/codebase-scan.md`.
 3. Do not read the code again. The scan already has what the spec needs.
 
 ## Questions

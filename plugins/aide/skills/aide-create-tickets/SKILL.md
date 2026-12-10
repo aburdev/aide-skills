@@ -15,7 +15,7 @@ Do not split too much. Log in and log out are one ticket. Edit profile is a sepa
 The skill makes two kinds of tickets:
 
 1. Functional tickets: from a feature spec. What to build, not how. The person who reviews them can be non-technical.
-2. Technical tickets: from an accepted improvement proposal in `architecture/improvements.md` or `design/improvements.md`.
+2. Technical tickets: from an accepted improvement proposal in `aide-docs/architecture/improvements.md` or `aide-docs/design/improvements.md`.
    A technical ticket changes the code, not the behavior. Only after the architecture step.
 
 Never put technical details in a functional ticket.
@@ -46,8 +46,8 @@ Apply it to every question, status update and ticket.
 
 ## Step 2: Find the feature
 
-1. Use the system spec `specs/spec.md`, unless the user gives another path.
-2. Each feature has a folder `specs/feature/<ID>-<short-name>/`. The feature spec is `spec.md` in that folder.
+1. Use the system spec `aide-docs/specs/spec.md`, unless the user gives another path.
+2. Each feature has a folder `aide-docs/specs/feature/<ID>-<short-name>/`. The feature spec is `spec.md` in that folder.
 3. If the user gives a feature ID (for example "F3"), use that feature.
 4. If not, suggest the first confirmed feature with "Tickets: -" in its header. Ask the user to confirm it.
 5. If the feature spec has status "draft", tell the user. Continue only if the user says so.
@@ -80,8 +80,8 @@ Apply it to every question, status update and ticket.
    For technical tickets, use the templates in `references/technical-tickets.md`.
    Both options use the same ticket content.
 
-Functional tickets go in the folder `tasks/` inside the feature folder, for example `specs/feature/F3-log-daily-hours/tasks/`.
-Technical tickets go in `architecture/tasks/` or `design/tasks/`. See `references/technical-tickets.md`.
+Functional tickets go in the folder `tasks/` inside the feature folder, for example `aide-docs/specs/feature/F3-log-daily-hours/tasks/`.
+Technical tickets go in `aide-docs/architecture/tasks/` or `aide-docs/design/tasks/`. See `references/technical-tickets.md`.
 The file `tasks/overview.md` is always written. It lists all tickets with their links.
 
 ## Step 6a: Local files
@@ -128,7 +128,7 @@ Tell the user the next step in one line:
 
 1. If a confirmed feature still has "Tickets: -": "Next: run `/aide-create-tickets <ID>`."
 2. If a feature still has status "todo" or "draft": "Next: run `/aide-create-feature <ID>`."
-3. If all features have tickets and there is no `architecture/architecture.md`: "The functional part is done. Next: run `/aide-architecture` for the technical part."
+3. If all features have tickets and there is no `aide-docs/architecture/architecture.md`: "The functional part is done. Next: run `/aide-architecture` for the technical part."
 4. If an accepted proposal still has "Tickets: -": "Next: run `/aide-create-tickets <proposal ID>`."
 
 ## Language

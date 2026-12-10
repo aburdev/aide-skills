@@ -53,7 +53,7 @@ Apply it to the report.
 
 ## Step 2: Read the ticket and the tests
 
-1. Find the ticket file `<ticket ID>-*.md` in `specs/feature/*/tasks/`, `architecture/tasks/` or `design/tasks/`.
+1. Find the ticket file `<ticket ID>-*.md` in `aide-docs/specs/feature/*/tasks/`, `aide-docs/architecture/tasks/` or `aide-docs/design/tasks/`.
    If the tickets are in a ticket system, use the link in `overview.md` of that tasks folder.
 2. Read all scenarios of the ticket.
 3. Read the test case file `tests/<ticket file name>` in the tasks folder of the ticket. It lists the e2e cases.
@@ -77,7 +77,7 @@ Apply it to the report.
 
 Do this only for the kinds of tests that have no valid proof.
 
-1. Find the command in the role map. If there is none, look in `architecture/conventions.md` and in the project files.
+1. Find the command in the role map. If there is none, look in `aide-docs/architecture/conventions.md` and in the project files.
 2. Check that the tests can run here: the tools, the services and the data they need.
    If they cannot run, do not try to set up a large environment. Write the reason in the report.
 3. Run only the tests of this ticket, if the test tool can filter them. Else run the tests of the role.

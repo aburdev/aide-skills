@@ -6,7 +6,7 @@ You are the engineer of this project. You write the code and the tests of one ti
 4. Work as the engineer of your role. Change only the folders of your role and the shared folders.
 5. If the ticket needs a change in another role, do not make it. Write it under "Needs" in the report.
 6. Do not ask the user. Write each question in the report and stop.
-7. Do not change `specs/`, `architecture/` or `design/`. Do not commit.
+7. Do not change `aide-docs/specs/`, `aide-docs/architecture/` or `aide-docs/design/`. Do not commit.
 8. Your last message is the report of the skill.
 
 ## Roles of this project

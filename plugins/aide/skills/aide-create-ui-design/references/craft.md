@@ -64,7 +64,7 @@ Rules for a design that looks finished and professional. Follow the design syste
 1. Put the main actions in the lower half of the screen.
 2. Keep the system areas empty: 47 at the top and 34 at the bottom. Do not draw a fake status bar.
 3. Targets are min 44 x 44 (48 x 48 on Android).
-4. Use the navigation pattern of `design/patterns.md` for phones.
+4. Use the navigation pattern of `aide-docs/design/patterns.md` for phones.
 
 ## Consistency
 

@@ -5,12 +5,12 @@ Proposals for a better UI go in `improvements.md`, not in the design files.
 
 ## Input
 
-1. If `design/codebase-scan.md` exists, read it first. It lists the platforms, the values (colors, fonts, sizes), the components and the screens that the scan found.
+1. If `aide-docs/design/codebase-scan.md` exists, read it first. It lists the platforms, the values (colors, fonts, sizes), the components and the screens that the scan found.
 2. Check the scan in the code where it is not sure. Do not scan the whole code again.
 3. If there is no scan, look at the UI code yourself: theme and style files, shared components, the main screens.
-4. Ask the user for screenshots of the main screens of the product today. Ask them to save the screenshots in `design/references/current/`.
+4. Ask the user for screenshots of the main screens of the product today. Ask them to save the screenshots in `aide-docs/design/references/current/`.
    Analyze them with `image-analysis.md`. They show the real look better than the code.
-5. If the user also has mood board images for a new look, the images in `design/references/` are the mood board.
+5. If the user also has mood board images for a new look, the images in `aide-docs/design/references/` are the mood board.
    Ask the user: describe the UI as it is, or move to the new look. A move to a new look is a proposal.
 
 ## What to write

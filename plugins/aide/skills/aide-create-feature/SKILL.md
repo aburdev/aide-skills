@@ -34,7 +34,7 @@ Apply it to every question, status update and to the feature spec.
 
 ## Step 1: Find the spec and the feature
 
-1. Read the system spec. Use `specs/spec.md`, unless the user gives another path.
+1. Read the system spec. Use `aide-docs/specs/spec.md`, unless the user gives another path.
 2. If there is no system spec:
    - If the user has a brief for one feature only (from `aide-interview-me`), use the brief. Use the ID "F1". Skip step 6.
    - If not, tell the user to run `/aide-create-spec` first. Stop.
@@ -72,8 +72,8 @@ Apply it to every question, status update and to the feature spec.
 ## Step 5: Write the feature file
 
 1. Always write the feature spec to a separate Markdown file. Never write it only in the chat.
-2. Each feature has its own folder: `specs/feature/<ID>-<short-name>/`. Write the spec to `spec.md` in that folder.
-   Example: `specs/feature/F3-log-daily-hours/spec.md`.
+2. Each feature has its own folder: `aide-docs/specs/feature/<ID>-<short-name>/`. Write the spec to `spec.md` in that folder.
+   Example: `aide-docs/specs/feature/F3-log-daily-hours/spec.md`.
    The folder holds all files of the feature. Other skills add files later, for example `tasks/` from `aide-create-tickets`.
 3. If the file already exists, ask the user: update it, or stop.
 4. Write the feature spec in the template. Respect the size limits.

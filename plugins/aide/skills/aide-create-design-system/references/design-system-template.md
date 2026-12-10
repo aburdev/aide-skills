@@ -1,6 +1,6 @@
 # Design system template
 
-The template for `design/design-system.md`. It is the short file for the human.
+The template for `aide-docs/design/design-system.md`. It is the short file for the human.
 
 ## Size limits
 

@@ -4,7 +4,7 @@
 #   code-state.sh [project folder]
 #
 # The same code gives the same ID. A change to any code file gives a new ID.
-# Files that are not code do not count: specs/, architecture/, design/, the agent and skill folders
+# Files that are not code do not count: aide-docs/ (specs, architecture, design), the agent and skill folders
 # (.claude/, .agents/, .codex/) and the project instructions files (CLAUDE.md, AGENTS.md).
 # Ignored files (.gitignore) do not count.
 #
@@ -24,10 +24,10 @@ if git rev-parse --verify -q HEAD >/dev/null; then
   git read-tree HEAD
 fi
 git add -A -- . \
-  ':(exclude)specs' ':(exclude)architecture' ':(exclude)design' \
+  ':(exclude)aide-docs' \
   ':(exclude).claude' ':(exclude).agents' ':(exclude).codex' \
   ':(exclude)CLAUDE.md' ':(exclude)AGENTS.md'
 git rm -r -q --cached --ignore-unmatch -- \
-  specs architecture design .claude .agents .codex CLAUDE.md AGENTS.md >/dev/null
+  aide-docs .claude .agents .codex CLAUDE.md AGENTS.md >/dev/null
 
 git write-tree | cut -c1-12

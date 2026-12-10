@@ -32,4 +32,4 @@ Use these rules each time an agent report comes back.
 1. Max 3 reviews and max 3 QA runs for one ticket.
 2. If a loop does not get smaller (the same finding comes back two times), stop it early. Ask the user.
 3. Never tell an agent to remove or weaken a test to make it pass.
-4. Never tell an agent to change `specs/`, `architecture/` or `design/`. If they are wrong, tell the user.
+4. Never tell an agent to change `aide-docs/specs/`, `aide-docs/architecture/` or `aide-docs/design/`. If they are wrong, tell the user.
