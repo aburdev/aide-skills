@@ -127,7 +127,7 @@ Consequence: <what this choice makes easy or hard later>
 
 Status: draft
 Mode: guided
-Input: specs/spec.md, 5 feature specs
+Input: aide-docs/specs/spec.md, 5 feature specs
 
 Team time is one web application with one database. It runs on Azure, which the company already uses.
 

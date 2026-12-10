@@ -5,7 +5,7 @@ Proposals for a better architecture go in `improvements.md`, not in the architec
 
 ## Input
 
-1. If `architecture/codebase-scan.md` exists, read it first. It lists the stack, the parts, the structure and the problems that the scan found.
+1. If `aide-docs/architecture/codebase-scan.md` exists, read it first. It lists the stack, the parts, the structure and the problems that the scan found.
 2. Check the scan in the code where it is not sure. Do not scan the whole code again.
 3. If there is no scan, look at the code yourself: the package and build files, the folder tree, the entry points, the data storage, the tests and the deploy files.
 4. Read the existing docs: README, docs folder, decision records, API descriptions.

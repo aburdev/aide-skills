@@ -12,9 +12,9 @@ AI agents that write the code later follow these rules. Then they do not break t
 
 The input is the functional spec. The output is:
 
-1. `architecture/architecture.md`: a short file that a human can review in 10 minutes.
-2. Detail files in `architecture/` with the rules for the agents. They stay high level: no class names, no request bodies, no full column lists.
-3. `architecture/improvements.md`: proposals to improve the code. Only if the system already has code.
+1. `aide-docs/architecture/architecture.md`: a short file that a human can review in 10 minutes.
+2. Detail files in `aide-docs/architecture/` with the rules for the agents. They stay high level: no class names, no request bodies, no full column lists.
+3. `aide-docs/architecture/improvements.md`: proposals to improve the code. Only if the system already has code.
 
 This is the first technical step. The functional files (system spec, feature specs, tickets) are the input.
 Never change them. If you find a problem in them, report it in the architecture file.
@@ -39,14 +39,14 @@ Apply it to every question, status update and to each architecture file.
 
 ## Step 1: Find the input
 
-1. Read the system spec `specs/spec.md`, unless the user gives another path.
+1. Read the system spec `aide-docs/specs/spec.md`, unless the user gives another path.
 2. If there is no system spec, tell the user to run `/aide-create-spec` first. Stop.
-3. Read all feature specs in `specs/feature/*/spec.md`. They give details: rules, data, quality needs.
+3. Read all feature specs in `aide-docs/specs/feature/*/spec.md`. They give details: rules, data, quality needs.
 4. If some features have no feature spec yet, tell the user in one line. You can continue with the system spec.
 5. If the system already has code, look at it. Find the stack, the main parts, the code structure and how it is deployed.
 6. If the system already has code, read `references/existing-code.md`. Follow it in each next step.
-   If `architecture/codebase-scan.md` exists, use it. The skill `/aide-adopt-codebase` writes it.
-7. If the folder `architecture/` already has architecture files (not only `codebase-scan.md`), ask the user: update them, or stop.
+   If `aide-docs/architecture/codebase-scan.md` exists, use it. The skill `/aide-adopt-codebase` writes it.
+7. If the folder `aide-docs/architecture/` already has architecture files (not only `codebase-scan.md`), ask the user: update them, or stop.
 
 ## Step 2: Choose the mode
 
@@ -97,7 +97,7 @@ Keep this list to yourself. It is the base for your questions and choices.
 ## Step 7: Write the detail files
 
 1. Read `references/structure-rules.md` and `references/detail-files.md`.
-2. Write the detail files in `architecture/`: `code-structure.md`, `interfaces.md`, `conventions.md`,
+2. Write the detail files in `aide-docs/architecture/`: `code-structure.md`, `interfaces.md`, `conventions.md`,
    and `data-model.md` if the system has a database.
 3. Make each rule fit the chosen stack. Use the normal layout, patterns and tools of that language and framework.
 4. Keep the level of detail in `structure-rules.md`. Set boundaries and the approach, not the design of each class.
@@ -107,12 +107,12 @@ Keep this list to yourself. It is the base for your questions and choices.
 
 1. Read `references/improvements.md`.
 2. Check the code against the rules of the detail files and against `references/structure-rules.md`.
-3. Write each real problem as a proposal in `architecture/improvements.md`.
+3. Write each real problem as a proposal in `aide-docs/architecture/improvements.md`.
 
 ## Step 8: Write the architecture file
 
-1. Always write the architecture to a separate Markdown file: `architecture/architecture.md` in the project root, unless the user gives another path.
-   The folder `architecture/` is only for technical files. It is separate from `specs/`, which holds the functional files.
+1. Always write the architecture to a separate Markdown file: `aide-docs/architecture/architecture.md` in the project root, unless the user gives another path.
+   The folder `aide-docs/architecture/` is only for technical files. It is separate from `aide-docs/specs/`, which holds the functional files.
    Write the detail files in the same folder.
 2. Read `references/architecture-template.md`. Write the file in the template. Respect the size limits of the mode.
 3. List every choice that is risky or hard to undo in "Check these".
@@ -153,7 +153,7 @@ The agents follow the architecture only if the project tells them to. Do this on
 
 Tell the user the next step in one line:
 
-1. If `improvements.md` has proposals with the status "proposed": "Next: read `architecture/improvements.md` and tell me which proposals to accept. Then run `/aide-create-tickets <proposal ID>`."
+1. If `improvements.md` has proposals with the status "proposed": "Next: read `aide-docs/architecture/improvements.md` and tell me which proposals to accept. Then run `/aide-create-tickets <proposal ID>`."
 2. Else: "The architecture is ready. Next: build the reference slice, then plan the technical work for each ticket."
 
 ## Language

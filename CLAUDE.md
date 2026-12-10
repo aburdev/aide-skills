@@ -6,7 +6,7 @@ The repo has two plugins for both tools. The repo root is the marketplace root.
 - `aide` (`plugins/aide/`): the functional part, the technical part and the design part of the flow, `aide-adopt-codebase` and `aide-install`.
 - `aide-dev` (`plugins/aide-dev/`): the development skills, the dev agents setup and `aide-dev-install`.
 
-A user can install `aide` alone. `aide-dev` reads the files that `aide` writes (`specs/`, `architecture/`, `design/`),
+A user can install `aide` alone. `aide-dev` reads the files that `aide` writes (`aide-docs/specs/`, `aide-docs/architecture/`, `aide-docs/design/`),
 but does not call `aide` skills. When a dev skill tells the user to run an `aide` skill, it says that the skill is in the `aide` plugin.
 
 ## Flow
@@ -22,15 +22,15 @@ The flow has three parts. They are separate.
   The mockups are plain HTML, as pictures of the UI, not production code. They do not change functional or technical files.
 
 1. `aide-interview-me`: questions until the idea is clear. Output: a short brief.
-2. `aide-create-spec`: high-level system spec and a feature list with IDs (F1, F2). Output: `specs/spec.md`.
-3. `aide-create-feature`: detailed spec for one feature, with Gherkin scenarios. Output: `specs/feature/<ID>-<name>/spec.md`.
+2. `aide-create-spec`: high-level system spec and a feature list with IDs (F1, F2). Output: `aide-docs/specs/spec.md`.
+3. `aide-create-feature`: detailed spec for one feature, with Gherkin scenarios. Output: `aide-docs/specs/feature/<ID>-<name>/spec.md`.
    Updates the feature status in the system spec.
 4. `aide-create-tickets`: splits one confirmed feature into small functional tickets (1 to 8 per feature).
    Each ticket is one business capability with 1 to 6 scenarios. Output: `tasks/overview.md` in the feature folder, plus one file per ticket (local)
    or items created directly in the ticket system (JIRA, GitLab, GitHub, Azure DevOps). The user picks one.
    Scenarios with the tag `@built` already work in the code. They go in no ticket.
    It also makes technical tickets, but only after step 5: see "Existing code".
-5. `aide-architecture`: tech stack and system design for the whole system. Output: `architecture/architecture.md`
+5. `aide-architecture`: tech stack and system design for the whole system. Output: `aide-docs/architecture/architecture.md`
    (short, for the human) and detail files with high-level rules for the AI agents that write the code:
    code structure, interfaces, data model (only with a database) and conventions. The rules follow the chosen stack.
    Two modes: guided (non-technical user or prototype, AI decides) and expert (technical user decides from options).
@@ -38,30 +38,30 @@ The flow has three parts. They are separate.
 Design part (runs any time after step 2):
 
 - `aide-create-design-system`: design principles, tokens (color, type, spacing, shape, motion), component rules and UX patterns
-  for the whole product. It reads the system spec, the feature specs and optional mood board images in `design/references/`,
+  for the whole product. It reads the system spec, the feature specs and optional mood board images in `aide-docs/design/references/`,
   and analyzes the images by itself. Platform-aware (web, mobile, desktop), but no technology. No mockups.
-  Output: `design/design-system.md` (short, for the human) and detail files for the designer and the agents that build the UI.
-- `aide-create-ui-design`: high-fidelity mockups of the screens of one feature, as static HTML in `design/ui/`, with one frame
+  Output: `aide-docs/design/design-system.md` (short, for the human) and detail files for the designer and the agents that build the UI.
+- `aide-create-ui-design`: high-fidelity mockups of the screens of one feature, as static HTML in `aide-docs/design/ui/`, with one frame
   per state and screen size, plus visual sheets of the components they use. It uses only the tokens and components of the design system.
   It checks each screen with a screenshot and fixes it. Optional PNG export with `scripts/export-png.sh` (needs a Chromium-based browser).
-  The frontend engineer opens `design/ui/index.html` in a browser.
+  The frontend engineer opens `aide-docs/design/ui/index.html` in a browser.
 
 ## Existing code (brownfield)
 
 - `aide-adopt-codebase` (plugin `aide`): brings a project with existing code into the flow. It scans the code and the docs one time
-  and writes three scan files: `specs/codebase-scan.md` (functional, business words only), `architecture/codebase-scan.md` (technical)
-  and `design/codebase-scan.md` (UI, only with a UI). Then it runs `aide-create-spec`, `aide-architecture` and `aide-create-design-system`.
+  and writes three scan files: `aide-docs/specs/codebase-scan.md` (functional, business words only), `aide-docs/architecture/codebase-scan.md` (technical)
+  and `aide-docs/design/codebase-scan.md` (UI, only with a UI). Then it runs `aide-create-spec`, `aide-architecture` and `aide-create-design-system`.
   It does not write their files itself, so each format has one source. It never changes the code.
 - Each of the three skills has `references/existing-code.md`. With existing code, it reads only the scan file in its own folder
   and describes the system as it is: features with status "built", rules "(found in code)", tokens from the code.
 - `aide-create-feature`: for a "built" feature, it writes the behavior after the change and tags each scenario that already works with `@built`.
-- `aide-architecture` and `aide-create-design-system` also write proposals: `architecture/improvements.md` (IDs A1, A2)
-  and `design/improvements.md` (IDs U1, U2). The files describe the code as it is. A rule changes only when the user accepts a proposal.
+- `aide-architecture` and `aide-create-design-system` also write proposals: `aide-docs/architecture/improvements.md` (IDs A1, A2)
+  and `aide-docs/design/improvements.md` (IDs U1, U2). The files describe the code as it is. A rule changes only when the user accepts a proposal.
   Design proposals have a kind: technical (same flows and content, only the code or the look) or functional (goes to the feature spec).
 - Technical tickets: `aide-create-tickets <proposal ID>` splits one accepted proposal into tickets `A1-T1`, `U1-T1`
-  in `architecture/tasks/` or `design/tasks/`. A technical ticket keeps the behavior. It has acceptance criteria (AC1, AC2) in place of scenarios.
+  in `aide-docs/architecture/tasks/` or `aide-docs/design/tasks/`. A technical ticket keeps the behavior. It has acceptance criteria (AC1, AC2) in place of scenarios.
   AC1 is always "The behavior does not change. All existing tests pass."
-- The dev skills find a ticket in `specs/feature/*/tasks/`, `architecture/tasks/` or `design/tasks/`, and handle both kinds.
+- The dev skills find a ticket in `aide-docs/specs/feature/*/tasks/`, `aide-docs/architecture/tasks/` or `aide-docs/design/tasks/`, and handle both kinds.
 
 ## Development skills
 
@@ -112,55 +112,57 @@ These skills are not steps of the flow. They are in the plugin `aide-dev`. The A
 
 ## Folders in a user project
 
-`specs/` holds the functional files. `architecture/` holds the technical files. `design/` holds the design files. Keep them apart.
+All aide files go in one parent folder `aide-docs/` in the project root. The skills never write aide files outside it.
+`aide-docs/specs/` holds the functional files. `aide-docs/architecture/` holds the technical files. `aide-docs/design/` holds the design files. Keep them apart.
 One folder per feature. Later skills add more files to it, for example test cases.
 
 ```
-specs/
-  spec.md                          system spec (aide-create-spec)
-  codebase-scan.md                 functional scan of existing code (aide-adopt-codebase)
-  feature/
-    F3-log-daily-hours/
-      spec.md                      feature spec (aide-create-feature)
-      tasks/
-        overview.md                list of tickets with links (aide-create-tickets)
-        F3-T1-log-hours-for-a-day.md   one file per ticket, only for local tickets
-        tests/
-          F3-T1-log-hours-for-a-day.md e2e test cases of one ticket (aide-dev-create-tests, during implementation)
-architecture/
-  architecture.md                  architecture (aide-architecture)
-  code-structure.md                modules, layers, dependency rules (aide-architecture)
-  interfaces.md                    API rules, API groups, events, external systems (aide-architecture)
-  data-model.md                    entities and owner modules, only with a database (aide-architecture)
-  conventions.md                   errors, validation, security, tests, libraries (aide-architecture)
-  codebase-scan.md                 technical scan of existing code (aide-adopt-codebase)
-  improvements.md                  proposals A1, A2 for existing code (aide-architecture)
-  tasks/
-    overview.md                    technical tickets of the accepted proposals (aide-create-tickets)
-    A1-T1-move-billing-rules.md    one file per technical ticket, only for local tickets
-design/
-  design-system.md                 summary of the design system (aide-create-design-system)
-  foundations.md                   tokens: color, type, spacing, layout, shape, elevation, motion, icons
-  components.md                    components, variants, states, rules
-  patterns.md                      navigation, screen types, forms, feedback, content
-  codebase-scan.md                 UI scan of existing code (aide-adopt-codebase)
-  improvements.md                  proposals U1, U2 for the existing UI (aide-create-design-system)
-  tasks/                           technical tickets of design proposals, same form as architecture/tasks/
-  references/                      mood board images (the user adds them)
-    current/                       screenshots of the existing UI (the user adds them)
-    analysis.md                    notes on each image, direction, conflicts
-  ui/
-    index.html                     gallery of all screens and components (aide-create-ui-design)
-    tokens.css                     tokens of foundations.md for the mockups
-    components.css                 component classes for the mockups
-    sheet.css, sheet.js            look and helper of the mockup pages, not part of the design
-    components/
-      button.html                  one sheet per component: variants, sizes, states, spec
-    screens/
+aide-docs/
+  specs/
+    spec.md                          system spec (aide-create-spec)
+    codebase-scan.md                 functional scan of existing code (aide-adopt-codebase)
+    feature/
       F3-log-daily-hours/
-        overview.md                screen list, flow, what to review
-        day-view.html              one file per screen, one frame per state and screen size
-        png/                       only after a PNG export
+        spec.md                      feature spec (aide-create-feature)
+        tasks/
+          overview.md                list of tickets with links (aide-create-tickets)
+          F3-T1-log-hours-for-a-day.md   one file per ticket, only for local tickets
+          tests/
+            F3-T1-log-hours-for-a-day.md e2e test cases of one ticket (aide-dev-create-tests, during implementation)
+  architecture/
+    architecture.md                  architecture (aide-architecture)
+    code-structure.md                modules, layers, dependency rules (aide-architecture)
+    interfaces.md                    API rules, API groups, events, external systems (aide-architecture)
+    data-model.md                    entities and owner modules, only with a database (aide-architecture)
+    conventions.md                   errors, validation, security, tests, libraries (aide-architecture)
+    codebase-scan.md                 technical scan of existing code (aide-adopt-codebase)
+    improvements.md                  proposals A1, A2 for existing code (aide-architecture)
+    tasks/
+      overview.md                    technical tickets of the accepted proposals (aide-create-tickets)
+      A1-T1-move-billing-rules.md    one file per technical ticket, only for local tickets
+  design/
+    design-system.md                 summary of the design system (aide-create-design-system)
+    foundations.md                   tokens: color, type, spacing, layout, shape, elevation, motion, icons
+    components.md                    components, variants, states, rules
+    patterns.md                      navigation, screen types, forms, feedback, content
+    codebase-scan.md                 UI scan of existing code (aide-adopt-codebase)
+    improvements.md                  proposals U1, U2 for the existing UI (aide-create-design-system)
+    tasks/                           technical tickets of design proposals, same form as aide-docs/architecture/tasks/
+    references/                      mood board images (the user adds them)
+      current/                       screenshots of the existing UI (the user adds them)
+      analysis.md                    notes on each image, direction, conflicts
+    ui/
+      index.html                     gallery of all screens and components (aide-create-ui-design)
+      tokens.css                     tokens of foundations.md for the mockups
+      components.css                 component classes for the mockups
+      sheet.css, sheet.js            look and helper of the mockup pages, not part of the design
+      components/
+        button.html                  one sheet per component: variants, sizes, states, spec
+      screens/
+        F3-log-daily-hours/
+          overview.md                screen list, flow, what to review
+          day-view.html              one file per screen, one frame per state and screen size
+          png/                       only after a PNG export
 .claude/agents/                    dev agents for Claude Code (aide-setup-agents); .codex/agents/ for Codex
   aide-dev-engineer.md             engineer, one role at a time
   aide-dev-reviewer.md             reviewer, no file changes
@@ -208,7 +210,7 @@ design/
 - The project instructions file is `CLAUDE.md` in Claude Code and `AGENTS.md` in Codex. Name both.
 - Each output that a human reads follows `shared/writing-rules.md`.
 - Outputs are short and tell the human what to review.
-- Specs always go to separate Markdown files (`aide-create-spec` writes `specs/spec.md` by default).
+- Specs always go to separate Markdown files (`aide-create-spec` writes `aide-docs/specs/spec.md` by default).
   The user asks for changes in the chat, and the skill applies them to the file.
 - Skills do not change tickets unless the user tells them to.
 - No skill changes the code of the user project, except the dev skills during implementation.

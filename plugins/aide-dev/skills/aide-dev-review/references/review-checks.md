@@ -11,26 +11,26 @@ Do the checks in this order. The first checks find the problems that cost the mo
 
 ## 2. Security and data
 
-1. Each action checks who the user is and what the user may do, as `architecture/conventions.md` says.
+1. Each action checks who the user is and what the user may do, as `aide-docs/architecture/conventions.md` says.
 2. Input from outside is checked before use.
 3. No secrets, keys or passwords in the code.
 4. No private data in logs or error messages.
 
 ## 3. Architecture
 
-1. Each piece of code is in the module and the layer that `architecture/code-structure.md` gives.
+1. Each piece of code is in the module and the layer that `aide-docs/architecture/code-structure.md` gives.
 2. The dependency rules hold. No import from a layer or module that the rules do not allow.
-3. The APIs and events follow `architecture/interfaces.md`.
-4. The data follows `architecture/data-model.md`, if it exists. Only the owner module writes its data.
-5. Errors, validation, logging and config follow `architecture/conventions.md`.
-6. No new library that `architecture/conventions.md` does not allow.
+3. The APIs and events follow `aide-docs/architecture/interfaces.md`.
+4. The data follows `aide-docs/architecture/data-model.md`, if it exists. Only the owner module writes its data.
+5. Errors, validation, logging and config follow `aide-docs/architecture/conventions.md`.
+6. No new library that `aide-docs/architecture/conventions.md` does not allow.
 
 ## 4. Design (only for code of a UI role)
 
-1. The UI uses only the tokens of `design/foundations.md`. No color, size, font or duration that is not a token.
-2. The UI uses the components of `design/components.md`, with all their states.
-3. Navigation, forms, feedback and text follow `design/patterns.md`.
-4. The screens match the mockups in `design/ui/screens/<feature folder>/`, if they exist: content, states and screen sizes.
+1. The UI uses only the tokens of `aide-docs/design/foundations.md`. No color, size, font or duration that is not a token.
+2. The UI uses the components of `aide-docs/design/components.md`, with all their states.
+3. Navigation, forms, feedback and text follow `aide-docs/design/patterns.md`.
+4. The screens match the mockups in `aide-docs/design/ui/screens/<feature folder>/`, if they exist: content, states and screen sizes.
 
 ## 5. Skills of the role
 
@@ -47,7 +47,7 @@ Do the checks in this order. The first checks find the problems that cost the mo
 ## 7. Scope
 
 1. The change touches only what the ticket needs.
-2. No change to `specs/`, `architecture/` or `design/`, except the test case file of the ticket.
+2. No change to `aide-docs/specs/`, `aide-docs/architecture/` or `aide-docs/design/`, except the test case file of the ticket.
 
 ## Severity
 

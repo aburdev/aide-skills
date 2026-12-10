@@ -6,7 +6,7 @@ They are pictures of the UI, not production code. Keep the code simple, so an en
 ## Files
 
 ```
-design/ui/
+aide-docs/design/ui/
   index.html                 gallery: links to all screens and component sheets
   tokens.css                 the tokens of foundations.md as CSS custom properties
   components.css             one block of classes per component
@@ -23,7 +23,7 @@ design/ui/
 
 ## tokens.css
 
-1. Build it only from `design/foundations.md`. Write this first line: `/* Built from design/foundations.md. Do not edit by hand. */`
+1. Build it only from `aide-docs/design/foundations.md`. Write this first line: `/* Built from aide-docs/design/foundations.md. Do not edit by hand. */`
 2. Change each token name to a custom property: replace each dot with a hyphen and add `--`.
    `color.on-primary` -> `--color-on-primary`, `space.4` -> `--space-4`, `radius.md` -> `--radius-md`.
 3. Sizes get `px`: 1 in `foundations.md` is 1px in the mockup.
@@ -35,7 +35,7 @@ design/ui/
 
 ## components.css
 
-1. Use one block per component, with a comment that names it: `/* Button: design/components.md */`.
+1. Use one block per component, with a comment that names it: `/* Button: aide-docs/design/components.md */`.
 2. Class names: `.c-<component>`, variants `.c-<component>--<variant>`, parts `.c-<component>__<part>`.
    Example: `.c-button`, `.c-button--primary`, `.c-button__icon`.
 3. Each state has a real selector and a class, so a sheet can show the state without the mouse:
@@ -71,5 +71,5 @@ design/ui/
    Icon-only buttons have `aria-label`.
 3. No libraries, no frameworks and no files from the internet. The only exception is a Google font in `tokens.css`.
 4. No JavaScript in the screen files. `sheet.js` is the only script.
-5. Images: use a file from the user in `design/ui/images/`, or a plain placeholder box with a label, for example "Photo of the product".
+5. Images: use a file from the user in `aide-docs/design/ui/images/`, or a plain placeholder box with a label, for example "Photo of the product".
 6. Paths are relative, so the files open from the disk and from git.

@@ -39,7 +39,7 @@ Apply it to every test case and to each report to the user.
 ## Step 2: Find the ticket
 
 1. Use the ticket you implement. If you do not know which one, ask the user for the ticket ID.
-2. Find the ticket file `<ticket ID>-*.md` in `specs/feature/*/tasks/`, `architecture/tasks/` or `design/tasks/`.
+2. Find the ticket file `<ticket ID>-*.md` in `aide-docs/specs/feature/*/tasks/`, `aide-docs/architecture/tasks/` or `aide-docs/design/tasks/`.
    If the tickets are in a ticket system, use the link in `overview.md` of that tasks folder.
 3. Read the ticket: goal, "Out" line and all scenarios.
 4. Read the feature spec: rules and data. The rules give the limits for the boundary cases.
@@ -51,8 +51,8 @@ Apply it to every test case and to each report to the user.
 
 1. Read `references/test-case-rules.md`.
 2. The file is `tests/<name of the ticket file>` in the tasks folder of the ticket,
-   for example `specs/feature/F3-log-daily-hours/tasks/tests/F3-T1-log-hours-for-a-day.md`
-   or `architecture/tasks/tests/A2-T1-move-billing-rules.md`.
+   for example `aide-docs/specs/feature/F3-log-daily-hours/tasks/tests/F3-T1-log-hours-for-a-day.md`
+   or `aide-docs/architecture/tasks/tests/A2-T1-move-billing-rules.md`.
 3. If the file does not exist, read `references/test-file-template.md` and write it. Set "Review" to "new" in each row.
 4. If the file exists, follow the change rules in `references/contract.md`.
 5. Do this before you write or change the test code.

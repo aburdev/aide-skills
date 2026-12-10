@@ -1,6 +1,6 @@
 ---
 name: aide-create-ui-design
-description: Design the screens of one feature as high-fidelity HTML mockups, and the visual sheets of the components they use, from the design system in design/ and the feature spec. The mockups show exactly how the UI will look, in each state and screen size, so a frontend engineer can build it. It checks each screen with a screenshot and fixes it. Use when the user says "design the screens", "UI design", "mockups", "design feature F3", or runs /aide-create-ui-design after aide-create-design-system. Works on one feature at a time. Optional PNG export.
+description: Design the screens of one feature as high-fidelity HTML mockups, and the visual sheets of the components they use, from the design system in aide-docs/design/ and the feature spec. The mockups show exactly how the UI will look, in each state and screen size, so a frontend engineer can build it. It checks each screen with a screenshot and fixes it. Use when the user says "design the screens", "UI design", "mockups", "design feature F3", or runs /aide-create-ui-design after aide-create-design-system. Works on one feature at a time. Optional PNG export.
 license: Apache-2.0
 ---
 
@@ -13,7 +13,7 @@ A frontend engineer opens them in a browser and builds the UI from them.
 The mockups are pictures made with HTML. They are not production code.
 They use only the tokens and the components of the design system.
 
-The input is the design system in `design/`, the system spec and one feature spec. The output is in `design/ui/`:
+The input is the design system in `aide-docs/design/`, the system spec and one feature spec. The output is in `aide-docs/design/ui/`:
 
 1. `screens/<ID>-<name>/overview.md`: the screen list, the flow and what to review.
 2. `screens/<ID>-<name>/<screen>.html`: one file per screen, with one frame per state and screen size.
@@ -22,7 +22,7 @@ The input is the design system in `design/`, the system spec and one feature spe
 5. `index.html`: the gallery with links to all screens and component sheets.
 
 Work on one feature per run. The user reviews and confirms each feature before the next one.
-Never change the functional files (`specs/`) or the technical files (`architecture/`).
+Never change the functional files (`aide-docs/specs/`) or the technical files (`aide-docs/architecture/`).
 
 ## Claude Code and Codex
 
@@ -44,19 +44,19 @@ This skill works in Claude Code and in Codex.
 
 Read `references/writing-rules.md` before you write anything.
 Apply it to every question, status update and to `overview.md`.
-The text inside the mockups follows the "Content" section of `design/patterns.md`.
+The text inside the mockups follows the "Content" section of `aide-docs/design/patterns.md`.
 
 ## Step 1: Find the input
 
-1. Read `design/design-system.md`, `design/foundations.md`, `design/components.md` and `design/patterns.md`.
+1. Read `aide-docs/design/design-system.md`, `aide-docs/design/foundations.md`, `aide-docs/design/components.md` and `aide-docs/design/patterns.md`.
 2. If there is no design system, tell the user to run `/aide-create-design-system` first. Stop.
 3. If the design system has "Status: draft", tell the user in one line that later changes to it change the screens. Continue.
-4. Read the system spec `specs/spec.md`.
+4. Read the system spec `aide-docs/specs/spec.md`.
 5. If the user gives a feature ID (for example "F3"), use that feature.
-   If not, suggest the first feature in the build order that has a feature spec and no folder in `design/ui/screens/`. Ask the user to confirm it.
+   If not, suggest the first feature in the build order that has a feature spec and no folder in `aide-docs/design/ui/screens/`. Ask the user to confirm it.
 6. Read the feature spec. If it does not exist, tell the user to run `/aide-create-feature <ID>` first. Stop.
 7. Read the `overview.md` of the features that are already designed. Keep the same navigation, layout and components.
-8. If the folder `design/ui/screens/<ID>-<name>/` already exists, ask the user: update it, or stop.
+8. If the folder `aide-docs/design/ui/screens/<ID>-<name>/` already exists, ask the user: update it, or stop.
 
 ## Step 2: Plan the screens
 
@@ -68,14 +68,14 @@ The text inside the mockups follows the "Content" section of `design/patterns.md
 ## Step 3: Set up the shared files
 
 1. Read `references/mockup-code.md`.
-2. If `design/ui/sheet.css` or `design/ui/sheet.js` does not exist, copy it from `assets/` in this skill.
-3. If `design/ui/tokens.css` does not exist, or its tokens are not the same as in `foundations.md`, build it again from `foundations.md`.
-4. If `design/ui/index.html` does not exist, copy `assets/index-template.html` and fill it in.
+2. If `aide-docs/design/ui/sheet.css` or `aide-docs/design/ui/sheet.js` does not exist, copy it from `assets/` in this skill.
+3. If `aide-docs/design/ui/tokens.css` does not exist, or its tokens are not the same as in `foundations.md`, build it again from `foundations.md`.
+4. If `aide-docs/design/ui/index.html` does not exist, copy `assets/index-template.html` and fill it in.
 
 ## Step 4: Make the component sheets
 
 1. List the components that the screens need.
-2. If a component already has a sheet in `design/ui/components/`, use it. Do not change it without a reason.
+2. If a component already has a sheet in `aide-docs/design/ui/components/`, use it. Do not change it without a reason.
 3. If not, add its classes to `components.css` and make its sheet from `assets/component-template.html`.
    Show all variants, sizes and states from `components.md`, in each theme of the design system.
 4. If a screen needs a component that is not in `components.md`, make it with the tokens, and mark it "(proposed)" on its sheet.
@@ -98,14 +98,14 @@ The text inside the mockups follows the "Content" section of `design/patterns.md
 
 ## Step 7: Update the gallery
 
-1. Add the feature, its screens and any new component sheets to `design/ui/index.html`.
+1. Add the feature, its screens and any new component sheets to `aide-docs/design/ui/index.html`.
 2. Set "Status: draft" in `overview.md`. Fill in "Check these".
 
 ## Step 8: Tell the user
 
 Do not describe each screen in the chat. Write only this, in max 12 lines:
 
-1. The path of `overview.md` and of `design/ui/index.html`. Say: "Open `index.html` in a browser."
+1. The path of `overview.md` and of `aide-docs/design/ui/index.html`. Say: "Open `index.html` in a browser."
 2. The number of screens, frames and new component sheets.
 3. The items from "Check these", "Missing in the design system" and "Not checked".
 4. Ask: "Open the screens and tell me what to change."
@@ -115,7 +115,7 @@ Do not describe each screen in the chat. Write only this, in max 12 lines:
 1. The user can ask for changes as many times as they want.
 2. Apply each change to the right file. Check each changed screen again as in step 6.
 3. If a change is a change of the design system (a token, a font, a component rule), tell the user.
-   Change `design/foundations.md`, `design/components.md` or `design/patterns.md` only if the user says yes.
+   Change `aide-docs/design/foundations.md`, `aide-docs/design/components.md` or `aide-docs/design/patterns.md` only if the user says yes.
    Then update `tokens.css` or `components.css`, and check all screens that use the change.
 4. Keep "Check these", "Missing in the design system" and "Not checked" up to date.
 5. When the user confirms, set "Status: confirmed (<today's date>)" in `overview.md`.

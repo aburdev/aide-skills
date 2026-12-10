@@ -55,7 +55,7 @@ Feature: <Feature name>
 ````markdown
 # F3-T1: Log hours for a day
 
-Feature: F3 Log daily hours (specs/feature/F3-log-daily-hours/spec.md)
+Feature: F3 Log daily hours (aide-docs/specs/feature/F3-log-daily-hours/spec.md)
 Depends on: F2
 
 ## Goal

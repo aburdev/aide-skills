@@ -45,7 +45,7 @@ Tickets in: <"local files" or the ticket system, project and parent item>
 # F3: Log daily hours: tasks
 
 Status: draft
-Feature spec: specs/feature/F3-log-daily-hours/spec.md
+Feature spec: aide-docs/specs/feature/F3-log-daily-hours/spec.md
 Tickets in: local files
 
 ## Check these

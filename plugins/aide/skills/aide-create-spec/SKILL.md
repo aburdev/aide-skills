@@ -39,7 +39,7 @@ Apply it to every question, status update and to the spec.
    If the user has only a short idea, suggest `/aide-interview-me` first. Continue only if the user says so.
 4. If the system already has code, look at it only to see what the system already does.
    Keep it short. Do not describe the code in the spec.
-5. If `specs/codebase-scan.md` exists, use it as the input in place of the brief.
+5. If `aide-docs/specs/codebase-scan.md` exists, use it as the input in place of the brief.
    Read `references/existing-code.md` and follow it in each next step.
 
 ## Step 2: Fill the gaps
@@ -61,7 +61,7 @@ Apply it to every question, status update and to the spec.
 ## Step 4: Write the spec file
 
 1. Always write the spec to a separate Markdown file. Never write the full spec only in the chat.
-2. Use the path `specs/spec.md` in the project root, unless the user gives another path.
+2. Use the path `aide-docs/specs/spec.md` in the project root, unless the user gives another path.
 3. If the file already exists, ask the user: update it, or write a new file with another name.
 4. Write the spec in the template. Respect the size limits.
 5. Write only functional requirements, in business words.

@@ -61,7 +61,7 @@ The task gives you a ticket ID and the change: a base commit, or a list of files
 
 ## Step 3: Read the ticket
 
-1. Find the ticket file `<ticket ID>-*.md` in `specs/feature/*/tasks/`, `architecture/tasks/` or `design/tasks/`.
+1. Find the ticket file `<ticket ID>-*.md` in `aide-docs/specs/feature/*/tasks/`, `aide-docs/architecture/tasks/` or `aide-docs/design/tasks/`.
    If the tickets are in a ticket system, use the link in `overview.md` of that tasks folder.
 2. Read the ticket: goal, "Out" line and all scenarios. Read the rules of the feature spec.
    For a technical ticket, read the "Rule" of the ticket and the proposal.

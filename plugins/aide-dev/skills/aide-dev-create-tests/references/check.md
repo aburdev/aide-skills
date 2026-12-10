@@ -5,9 +5,9 @@ Do not fix anything before the user says so.
 
 ## Step 1: Find the files
 
-1. Use the test case files of the feature or ticket the user names. If the user names none, use all files in `specs/feature/*/tasks/tests/`, `architecture/tasks/tests/` and `design/tasks/tests/`.
+1. Use the test case files of the feature or ticket the user names. If the user names none, use all files in `aide-docs/specs/feature/*/tasks/tests/`, `aide-docs/architecture/tasks/tests/` and `aide-docs/design/tasks/tests/`.
 2. Find the e2e test code. Start with the "Test code" line in each file.
-   Then search the code, outside `specs/`, for the case IDs (for example "F3-T1-C").
+   Then search the code, outside `aide-docs/specs/`, for the case IDs (for example "F3-T1-C").
 3. If there is no e2e test code yet, tell the user in one line. Stop.
 
 ## Step 2: Compare

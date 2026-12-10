@@ -2,12 +2,12 @@
 
 Show this block to the user. Add it to the project instructions file only if the user says yes.
 If the system has no `data-model.md`, delete its line.
-If the architecture folder is not `architecture/`, change the paths.
+If the architecture folder is not `aide-docs/architecture/`, change the paths.
 
 ```markdown
 ## Architecture rules (aide)
 
-The architecture is in `architecture/`. Before you write code, read `architecture.md` and the files for your change:
+The architecture is in `aide-docs/architecture/`. Before you write code, read `architecture.md` and the files for your change:
 
 - `code-structure.md`: modules, layers, dependency rules, folders, naming.
 - `interfaces.md`: API rules, API groups, events, external systems.

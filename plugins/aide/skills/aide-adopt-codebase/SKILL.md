@@ -9,9 +9,9 @@ license: Apache-2.0
 Bring an existing codebase into the aide flow. After this skill, the project has the same files as a new aide project,
 but they describe the system as it is today:
 
-1. `specs/spec.md`: the features that the code has (status "built") and the planned features (status "todo").
-2. `architecture/`: the stack, the structure and the rules that the code follows, plus `improvements.md`.
-3. `design/`: the tokens, components and patterns of the existing UI, plus `improvements.md`. Only if the product has a UI.
+1. `aide-docs/specs/spec.md`: the features that the code has (status "built") and the planned features (status "todo").
+2. `aide-docs/architecture/`: the stack, the structure and the rules that the code follows, plus `improvements.md`.
+3. `aide-docs/design/`: the tokens, components and patterns of the existing UI, plus `improvements.md`. Only if the product has a UI.
 
 This skill does not write these files itself. It scans the code one time and writes three scan files.
 Then it runs the normal aide skills on them. Each skill keeps its own rules, questions and templates.
@@ -43,7 +43,7 @@ Apply it to every question, status update and scan file.
 
 1. Look for code: package and build files, source folders.
 2. If there is no code, tell the user to start with `/aide-interview-me`. Stop.
-3. Look for aide files: `specs/spec.md`, `architecture/architecture.md`, `design/design-system.md`.
+3. Look for aide files: `aide-docs/specs/spec.md`, `aide-docs/architecture/architecture.md`, `aide-docs/design/design-system.md`.
 4. If some exist, ask the user for each one: update it from the code, or keep it and skip its part.
 5. Ask the user what they plan next, in one question: new features, changes of existing features, or a cleanup of the code.
    The answer helps the skills to find the right improvements.
@@ -64,9 +64,9 @@ Apply it to every question, status update and scan file.
 
 1. Read `references/scan-templates.md`.
 2. Write the three scan files in the templates:
-   - `specs/codebase-scan.md`: functional, in business words. No paths, no technical names.
-   - `architecture/codebase-scan.md`: technical.
-   - `design/codebase-scan.md`: UI. Only if the product has a UI.
+   - `aide-docs/specs/codebase-scan.md`: functional, in business words. No paths, no technical names.
+   - `aide-docs/architecture/codebase-scan.md`: technical.
+   - `aide-docs/design/codebase-scan.md`: UI. Only if the product has a UI.
 3. Each scan file holds only its own part. Do not repeat a fact in two scan files, except the feature names.
 4. Put each guess and each unclear point under "Not sure".
 5. Do the final check in `references/writing-rules.md` for each file.
@@ -88,9 +88,9 @@ Apply each correction to the scan files. In the chat, show only the changed line
 Run each skill in this order. Skip a part that the user wants to keep (step 1).
 Before each skill, tell the user in one line which skill starts and what it writes.
 
-1. `/aide-create-spec`. It uses `specs/codebase-scan.md` in place of a brief.
-2. `/aide-architecture`. It uses `architecture/codebase-scan.md` and writes `architecture/improvements.md`.
-3. `/aide-create-design-system`, only if the product has a UI. It uses `design/codebase-scan.md` and writes `design/improvements.md`.
+1. `/aide-create-spec`. It uses `aide-docs/specs/codebase-scan.md` in place of a brief.
+2. `/aide-architecture`. It uses `aide-docs/architecture/codebase-scan.md` and writes `aide-docs/architecture/improvements.md`.
+3. `/aide-create-design-system`, only if the product has a UI. It uses `aide-docs/design/codebase-scan.md` and writes `aide-docs/design/improvements.md`.
 
 Rules:
 
@@ -103,7 +103,7 @@ Rules:
 
 Tell the user the next steps, one line each:
 
-1. "Read `architecture/improvements.md` and `design/improvements.md`. Tell `/aide-architecture` or `/aide-create-design-system` which proposals to accept."
+1. "Read `aide-docs/architecture/improvements.md` and `aide-docs/design/improvements.md`. Tell `/aide-architecture` or `/aide-create-design-system` which proposals to accept."
 2. "For an accepted proposal, run `/aide-create-tickets <proposal ID>`."
 3. "For a new feature or a change of a built feature, run `/aide-create-feature <ID>`."
 4. "To let AI agents build the tickets, run `/aide-setup-agents`. It is in the `aide-dev` plugin."

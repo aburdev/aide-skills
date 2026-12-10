@@ -54,7 +54,7 @@ Apply it to every question, status update and to the final report.
 ## Step 1: Find the ticket
 
 1. Use the ticket ID the user gives. If there is none, ask the user for it.
-2. Find the ticket file `<ticket ID>-*.md` in `specs/feature/*/tasks/`, `architecture/tasks/` or `design/tasks/`.
+2. Find the ticket file `<ticket ID>-*.md` in `aide-docs/specs/feature/*/tasks/`, `aide-docs/architecture/tasks/` or `aide-docs/design/tasks/`.
    If the tickets are in a ticket system, use the link in `overview.md` of that tasks folder.
 3. If there is no ticket, tell the user to run `/aide-create-tickets` first. It is in the `aide` plugin. Stop.
 4. Read the ticket: goal, "Out" line and all scenarios. Read the feature spec.
@@ -65,7 +65,7 @@ Apply it to every question, status update and to the final report.
 1. Check that the role map and the three agent files exist. See "Claude Code and Codex".
 2. If one is missing, tell the user to run `/aide-setup-agents` first. Stop.
 3. Read the role map.
-4. If `architecture/` changed after the role map (use the git history), tell the user in one line. Suggest `/aide-setup-agents`. Continue.
+4. If `aide-docs/architecture/` changed after the role map (use the git history), tell the user in one line. Suggest `/aide-setup-agents`. Continue.
 
 ## Step 3: Check the work tree
 

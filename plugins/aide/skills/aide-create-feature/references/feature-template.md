@@ -82,7 +82,7 @@ Feature: <Feature name>
 # F3: Log daily hours
 
 Status: draft
-System spec: specs/spec.md
+System spec: aide-docs/specs/spec.md
 Depends on: F2
 Tickets: -
 

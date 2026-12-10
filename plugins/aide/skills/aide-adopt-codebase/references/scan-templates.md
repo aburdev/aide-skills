@@ -9,7 +9,7 @@ Three scan files. Each one is the input of one aide skill. Each one holds only i
 3. Delete a section if it has nothing to say. "Not sure" is always present.
 4. If there is nothing under "Not sure", write "Nothing. All facts come from the code."
 
-## Functional scan: `specs/codebase-scan.md`
+## Functional scan: `aide-docs/specs/codebase-scan.md`
 
 For `/aide-create-spec`. A non-technical person must understand it.
 No paths, no names of code, no technical words.
@@ -57,7 +57,7 @@ Source: code at commit <short commit ID, or "-">. Docs: <docs that you read, or 
 - <What the user plans next, from step 1.>
 ````
 
-## Technical scan: `architecture/codebase-scan.md`
+## Technical scan: `aide-docs/architecture/codebase-scan.md`
 
 For `/aide-architecture`. Technical words and paths are fine.
 
@@ -121,7 +121,7 @@ Source: code at commit <short commit ID, or "-">. Docs: <docs that you read, or 
 - <Problem>: `<folder or file>`
 ````
 
-## UI scan: `design/codebase-scan.md`
+## UI scan: `aide-docs/design/codebase-scan.md`
 
 For `/aide-create-design-system`. Only if the product has a UI. Paths are fine. Do not name frameworks.
 

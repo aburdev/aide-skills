@@ -1,7 +1,7 @@
 # Improvements
 
 Use these rules to find, write and accept proposals for a better architecture of existing code.
-The file is `architecture/improvements.md`. Each proposal can become technical tickets with `/aide-create-tickets <proposal ID>`.
+The file is `aide-docs/architecture/improvements.md`. Each proposal can become technical tickets with `/aide-create-tickets <proposal ID>`.
 
 ## What to look for
 
@@ -30,7 +30,7 @@ Check the code against the rules of the detail files and against `structure-rule
 ````markdown
 # <System name>: architecture improvements
 
-Source: code of <today's date>, `architecture/architecture.md`
+Source: code of <today's date>, `aide-docs/architecture/architecture.md`
 
 | ID | Proposal | Priority | Size | Status |
 |----|----------|----------|------|--------|

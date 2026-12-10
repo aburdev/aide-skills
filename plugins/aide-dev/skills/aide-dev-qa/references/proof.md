@@ -8,7 +8,7 @@ One line looks like this: "integration: `<command>` -> 6 passed. Code state: 3f9
 
 The code state is a short ID of the code in the work tree, with the changes that are not committed.
 The same code gives the same ID. A change to any code file gives a new ID.
-Files in `specs/`, `architecture/` and `design/` do not count.
+Files in `aide-docs/specs/`, `aide-docs/architecture/` and `aide-docs/design/` do not count.
 
 1. Get it with `bash <folder of this skill>/scripts/code-state.sh`.
 2. If there is no `bash`, the code state is "-". Then no proof is valid.

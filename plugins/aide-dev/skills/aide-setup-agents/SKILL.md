@@ -16,7 +16,7 @@ The agents are generic. This skill makes them fit the project:
 The engineer reads the role map. Then it knows when it works as a backend engineer and when as a frontend engineer.
 A system with one app, for example an iOS app in Swift, has one role.
 
-Never change the functional files (`specs/`), the technical files (`architecture/`) or the design files (`design/`).
+Never change the functional files (`aide-docs/specs/`), the technical files (`aide-docs/architecture/`) or the design files (`aide-docs/design/`).
 
 ## Claude Code and Codex
 
@@ -47,10 +47,10 @@ Write only about the tool you run in. Do not name the other tool, its folder or 
 
 ## Step 1: Find the input
 
-1. Read `architecture/architecture.md` and `architecture/code-structure.md`, unless the user gives another path.
+1. Read `aide-docs/architecture/architecture.md` and `aide-docs/architecture/code-structure.md`, unless the user gives another path.
 2. If there is no architecture, tell the user to run `/aide-architecture` first. It is in the `aide` plugin. Stop.
-3. Read `architecture/conventions.md`, `architecture/interfaces.md` and `architecture/data-model.md`, if they exist.
-4. Read `design/design-system.md`, if it exists. Look if `design/ui/` exists.
+3. Read `aide-docs/architecture/conventions.md`, `aide-docs/architecture/interfaces.md` and `aide-docs/architecture/data-model.md`, if they exist.
+4. Read `aide-docs/design/design-system.md`, if it exists. Look if `aide-docs/design/ui/` exists.
 5. If the project has code, look at it: the folders of each app, the build files and the test setup.
 6. If the role map of this tool exists, read it and the agent files. This is an update. Go on, and keep the "Project notes" of each agent file.
 7. If only the role map of the other tool exists, use it as the start. Then both tools have the same roles. See "Claude Code and Codex".

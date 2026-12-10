@@ -1,6 +1,6 @@
 # Overview template
 
-The template for `design/ui/screens/<ID>-<name>/overview.md`. It is the file that the human reads first.
+The template for `aide-docs/design/ui/screens/<ID>-<name>/overview.md`. It is the file that the human reads first.
 
 ## Size limits
 
@@ -17,8 +17,8 @@ Copy the structure below. Replace the text in angle brackets.
 
 Status: plan
 Feature spec: <path of the feature spec>
-Design system: design/design-system.md
-Gallery: design/ui/index.html
+Design system: aide-docs/design/design-system.md
+Gallery: aide-docs/design/ui/index.html
 
 <Max 2 sentences: what the screens let the user do.>
 
