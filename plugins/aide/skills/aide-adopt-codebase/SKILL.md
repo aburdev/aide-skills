@@ -2,6 +2,9 @@
 name: aide-adopt-codebase
 description: Bring an existing codebase (brownfield project) into the aide flow. It scans the code and the docs, writes three short scan files (functional, technical, UI), and then runs /aide-create-spec, /aide-architecture and /aide-create-design-system on them, so the specs, the architecture and the design system describe the system as it is today. The architecture and design skills also write improvement proposals. Use when the user says "adopt this codebase", "onboard an existing project", "reverse engineer the specs", "document the existing system", or wants to use aide in a project that already has code. After it, the user continues with new features and technical tickets.
 license: Apache-2.0
+metadata:
+  author: Avram Burdev
+  source: https://github.com/aburdev/aide-skills
 ---
 
 # Adopt codebase

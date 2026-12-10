@@ -2,6 +2,9 @@
 name: aide-create-tickets
 description: Split one confirmed feature spec into small functional tickets, or split one accepted improvement proposal (architecture or design) into small technical tickets. Write them as local Markdown files, or create them directly in the ticket system (JIRA, GitLab, GitHub, Azure DevOps) with a local overview that links to them. Use when the user says "create tickets", "split F3 into tickets", "make stories for this feature", "create tickets for A2", "make technical tickets", or runs /aide-create-tickets after aide-create-feature, aide-architecture or aide-create-design-system. A functional ticket is one business capability (for example log in and log out). A technical ticket is one code change that does not change the behavior (for example split a module). Both are easy to build, review and test.
 license: Apache-2.0
+metadata:
+  author: Avram Burdev
+  source: https://github.com/aburdev/aide-skills
 ---
 
 # Create tickets

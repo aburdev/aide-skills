@@ -2,6 +2,9 @@
 name: aide-setup-agents
 description: Set up the development agents of the project (aide-dev-engineer, aide-dev-reviewer, aide-dev-qa) from the architecture and the design system. It finds the roles of the system (for example backend .NET and frontend React, or only iOS Swift), links each role to its folders, commands, reference files and the skills of the team (for example react-rules, dotnet-rules), and writes the agent files and a role map. Use when the user says "set up the agents", "configure the dev agents", "add my skills to the agents", after /aide-architecture, or when the architecture or the skills change. Run it again to update.
 license: Apache-2.0
+metadata:
+  author: Avram Burdev
+  source: https://github.com/aburdev/aide-skills
 ---
 
 # Set up agents

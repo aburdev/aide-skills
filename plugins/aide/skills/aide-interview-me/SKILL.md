@@ -2,6 +2,9 @@
 name: aide-interview-me
 description: Interview the user about an idea, feature or change until it is clear, then write a short idea brief. Use when the user says "interview me", "ask me questions", "help me think through this idea", "clarify this feature", or wants to shape an idea before a spec, plan or ticket. Also use when a request is too vague to start work and the user wants to talk it through.
 license: Apache-2.0
+metadata:
+  author: Avram Burdev
+  source: https://github.com/aburdev/aide-skills
 ---
 
 # Interview me

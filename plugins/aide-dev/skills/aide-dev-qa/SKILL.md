@@ -2,6 +2,9 @@
 name: aide-dev-qa
 description: Check that the integration and e2e tests of one ticket cover each scenario and pass on the current code. If the task gives valid test proof from the engineers for this code, it does not run the tests again. If not, it runs them when it can, and else it reports what it could not verify. It changes no files. Use when the aide-dev-qa agent checks a ticket, or when the user says "QA F3-T1", "are the scenarios tested" or "do the tests pass". Normally started by /aide-dev-implement. Not part of the spec flow.
 license: Apache-2.0
+metadata:
+  author: Avram Burdev
+  source: https://github.com/aburdev/aide-skills
 ---
 
 # QA

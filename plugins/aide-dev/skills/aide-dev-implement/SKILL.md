@@ -2,6 +2,9 @@
 name: aide-dev-implement
 description: Build one ticket with the project agents, from code to review to QA. It starts the aide-dev-engineer agent once for each role the ticket needs (for example backend, then frontend), then the aide-dev-reviewer agent, then the aide-dev-qa agent, and sends the findings back to the engineer until the review and QA pass. Use when the user says "implement F3-T1", "build this ticket", "start the work on the ticket" or runs /aide-dev-implement. Needs the agents from /aide-setup-agents. Not part of the spec flow.
 license: Apache-2.0
+metadata:
+  author: Avram Burdev
+  source: https://github.com/aburdev/aide-skills
 ---
 
 # Implement

@@ -2,6 +2,9 @@
 name: aide-create-ui-design
 description: Design the screens of one feature as high-fidelity HTML mockups, and the visual sheets of the components they use, from the design system in aide-docs/design/ and the feature spec. The mockups show exactly how the UI will look, in each state and screen size, so a frontend engineer can build it. It checks each screen with a screenshot and fixes it. Use when the user says "design the screens", "UI design", "mockups", "design feature F3", or runs /aide-create-ui-design after aide-create-design-system. Works on one feature at a time. Optional PNG export.
 license: Apache-2.0
+metadata:
+  author: Avram Burdev
+  source: https://github.com/aburdev/aide-skills
 ---
 
 # Create UI design

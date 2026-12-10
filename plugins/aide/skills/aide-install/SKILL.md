@@ -2,6 +2,9 @@
 name: aide-install
 description: Copy the aide skills from the aide plugin into the current project, for the AI tool you run in, so the team can commit them and use them without the plugin. Use when the user says "install aide in this project", "add the aide skills to the repo", "update the aide skills in this project", or runs /aide-install. Writes real files (no links), so the project works on macOS, Linux and Windows.
 license: Apache-2.0
+metadata:
+  author: Avram Burdev
+  source: https://github.com/aburdev/aide-skills
 ---
 
 # Install

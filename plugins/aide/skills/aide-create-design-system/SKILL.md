@@ -2,6 +2,9 @@
 name: aide-create-design-system
 description: Define the design system of the whole product as tech-agnostic Markdown files. It sets the design principles, the visual foundations (color, type, spacing, shape, motion), the component rules and the UX patterns. It reads the system spec, the feature specs and optional mood board images (screenshots of apps or web pages, design elements the user likes) and analyzes the images by itself. Use when the user says "design system", "design schema", "style guide", "visual style", "mood board", or wants to define the look of the product before the UI design. It makes no mockups. The output is the input for the UI designer and for the agents that build the UI.
 license: Apache-2.0
+metadata:
+  author: Avram Burdev
+  source: https://github.com/aburdev/aide-skills
 ---
 
 # Create design system
