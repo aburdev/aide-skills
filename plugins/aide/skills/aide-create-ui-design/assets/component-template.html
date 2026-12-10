@@ -1,0 +1,62 @@
+<!doctype html>
+<!-- Add data-themes="light dark" to <html> if the design system has a dark theme. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Component: [Name]</title>
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../components.css">
+<link rel="stylesheet" href="../sheet.css">
+<script src="../sheet.js" defer></script>
+</head>
+<body class="sheet">
+
+<header class="sheet-head">
+  <h1>[Name]</h1>
+  <p>[Use, from aide-docs/design/components.md.] Classes: <code>.c-[name]</code> in <a href="../components.css">components.css</a>.</p>
+</header>
+
+<section class="sheet-section">
+  <h2>Variants and states</h2>
+  <table class="state-table">
+    <tr><th></th><th>Default</th><th>Hover</th><th>Pressed</th><th>Focus</th><th>Disabled</th></tr>
+    <tr>
+      <th>[Variant]</th>
+      <td class="design"><!-- default --></td>
+      <td class="design"><!-- add class is-hover --></td>
+      <td class="design"><!-- add class is-pressed --></td>
+      <td class="design"><!-- add class is-focus --></td>
+      <td class="design"><!-- add class is-disabled --></td>
+    </tr>
+  </table>
+</section>
+
+<section class="sheet-section">
+  <h2>Sizes</h2>
+  <table class="state-table">
+    <tr><th>[sm 32]</th><td class="design"></td></tr>
+  </table>
+</section>
+
+<section class="sheet-section">
+  <h2>Spec</h2>
+  <table class="spec-table">
+    <tr><th>Part</th><th>Value</th><th>Token</th></tr>
+    <tr><td>Height</td><td>[40]</td><td><code>[space token or none]</code></td></tr>
+    <tr><td>Padding</td><td>[0 16]</td><td><code>[space.4]</code></td></tr>
+    <tr><td>Radius</td><td>[8]</td><td><code>[radius.md]</code></td></tr>
+    <tr><td>Text</td><td>[16 / 24, 600]</td><td><code>[type.label]</code></td></tr>
+    <tr><td>Default</td><td>[background, text]</td><td><code>[color.primary, color.on-primary]</code></td></tr>
+  </table>
+</section>
+
+<aside class="sheet-notes">
+  <h2>Rules</h2>
+  <ul>
+    <li>[Rule from aide-docs/design/components.md.]</li>
+  </ul>
+</aside>
+
+</body>
+</html>

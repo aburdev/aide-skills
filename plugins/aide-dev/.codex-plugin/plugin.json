@@ -1,0 +1,19 @@
+{
+  "name": "aide-dev",
+  "version": "0.8.0",
+  "description": "Dev skills and agents for aide projects: set up an engineer, a reviewer and a QA agent that fit the stack and the team's skills, build tickets with them and keep a readable contract of the e2e tests.",
+  "author": { "name": "Avram Burdev" },
+  "repository": "https://github.com/aburdev/aide-skills",
+  "license": "Apache-2.0",
+  "keywords": ["agents", "implementation", "code-review", "qa", "e2e", "tests"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "aide-dev",
+    "shortDescription": "Dev agents that build aide tickets: engineer, reviewer, QA",
+    "longDescription": "Set up three dev agents for the project from the aide architecture and design: an engineer that works in one role at a time (for example backend or frontend), a reviewer and a QA agent. Link the team's own skills to the right role. Build a ticket from code to review to QA, and keep a readable contract of the e2e tests with the proof of each test run. The aide-dev-install skill copies the skills into a project, so a team can commit them.",
+    "developerName": "Avram Burdev",
+    "category": "Productivity",
+    "capabilities": ["Interactive", "Write"],
+    "defaultPrompt": ["Set up the dev agents for this project", "Implement ticket F1-T1", "Install the aide-dev skills in this project"]
+  }
+}
