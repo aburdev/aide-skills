@@ -2,6 +2,9 @@
 name: aide-architecture
 description: Design the technical architecture of the whole system from the functional spec, choose the tech stack and record the decisions in Markdown files. It also sets the code structure, the interfaces and the data model, so AI agents that write the code keep the same boundaries and patterns. Use when the user says "architecture", "choose the tech stack", "design the system", or the functional part (spec, features, tickets) is done. Two modes, guided for a non-technical person or a prototype (AI makes the technical choices) and expert for technical users in a real project (AI gives options, the user decides).
 license: Apache-2.0
+metadata:
+  author: Avram Burdev
+  source: https://github.com/aburdev/aide-skills
 ---
 
 # Architecture

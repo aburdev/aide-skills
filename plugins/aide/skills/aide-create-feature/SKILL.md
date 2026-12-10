@@ -2,6 +2,9 @@
 name: aide-create-feature
 description: Write the detailed functional spec of one feature from the system spec, with behavior scenarios in Gherkin (Given-When-Then), to a Markdown file. Use when the user says "create feature", "spec feature F3", "define the next feature", or runs /aide-create-feature after aide-create-spec. Works on one feature at a time, so the user can review and confirm each one. Functional only, can be written with a non-technical person. The output is the input for the aide-create-tickets skill.
 license: Apache-2.0
+metadata:
+  author: Avram Burdev
+  source: https://github.com/aburdev/aide-skills
 ---
 
 # Create feature

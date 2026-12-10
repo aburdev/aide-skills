@@ -2,6 +2,9 @@
 name: aide-create-spec
 description: Write a short, high-level functional spec of a system from an idea brief to a Markdown file, and split the system into a list of features. Use when the user says "create spec", "write the spec", "spec this system", or has a brief from aide-interview-me and wants the next step. The spec is functional only and can be written with a non-technical person. Details of each feature are for the aide-create-feature skill. Technical design is for a later aide-architecture skill.
 license: Apache-2.0
+metadata:
+  author: Avram Burdev
+  source: https://github.com/aburdev/aide-skills
 ---
 
 # Create spec

@@ -2,6 +2,9 @@
 name: aide-dev-review
 description: Review the code change of one ticket against the ticket scenarios, the architecture rules, the design system and the skills of each role in the role map, and report findings with a severity. It does not change files. Use when the aide-dev-reviewer agent reviews a ticket, or when the user says "review the code of F3-T1" or "review my change against the architecture". Normally started by /aide-dev-implement. Not part of the spec flow.
 license: Apache-2.0
+metadata:
+  author: Avram Burdev
+  source: https://github.com/aburdev/aide-skills
 ---
 
 # Review

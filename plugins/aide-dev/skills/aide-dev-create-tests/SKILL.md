@@ -2,6 +2,9 @@
 name: aide-dev-create-tests
 description: Keep a human-readable contract of the end-to-end (e2e) tests of one ticket, as simple "Given, When, Then" tables in a Markdown file in the tests folder next to the ticket. Use during implementation, each time you write, change or remove e2e tests for a ticket, before you change the test code. Also use when the user asks "which cases are tested", "what did you change in the tests" or "check the tests against the test cases". The user reads this file instead of the test code to see what is covered and what the AI changed. E2e only, no unit tests. Not part of the spec flow.
 license: Apache-2.0
+metadata:
+  author: Avram Burdev
+  source: https://github.com/aburdev/aide-skills
 ---
 
 # Create tests

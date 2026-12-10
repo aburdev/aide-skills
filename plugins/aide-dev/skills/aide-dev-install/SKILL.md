@@ -2,6 +2,9 @@
 name: aide-dev-install
 description: Copy the aide-dev skills (dev agents setup, implement, code, review, QA, e2e test contracts) from the aide-dev plugin into the current project, for the AI tool you run in, so the team can commit them and use them without the plugin. Use when the user says "install aide-dev in this project", "add the aide dev skills to the repo", "update the aide-dev skills in this project", or runs /aide-dev-install. Writes real files (no links), so the project works on macOS, Linux and Windows.
 license: Apache-2.0
+metadata:
+  author: Avram Burdev
+  source: https://github.com/aburdev/aide-skills
 ---
 
 # Install

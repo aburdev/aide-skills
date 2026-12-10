@@ -108,6 +108,8 @@ These skills are not steps of the flow. They are in the plugin `aide-dev`. The A
 - Each plugin folder has `.claude-plugin/plugin.json` (Claude Code), `.codex-plugin/plugin.json` (Codex) and `skills/`.
   Both tools use the same `skills/` folder. Do not copy the skills for each tool.
 - When you release a change of a plugin, raise `version` in both `plugin.json` files of that plugin. Keep the same version in both.
+- Each SKILL.md frontmatter has `license: Apache-2.0` and a `metadata` block with `author` and `source`
+  (the URL of this repo). A new skill gets the same block. The version is only in `plugin.json`.
 - Check the Claude Code files with `claude plugin validate .` (marketplace) and `claude plugin validate plugins/<plugin>`.
 
 ## Folders in a user project
@@ -215,4 +217,4 @@ aide-docs/
 - Skills do not change tickets unless the user tells them to.
 - No skill changes the code of the user project, except the dev skills during implementation.
 - Do not put links or names of source sites in skill files. Write the rules only.
-  The standard names "ASD-STE100" and "WCAG 2.2" are allowed.
+  The standard names "ASD-STE100" and "WCAG 2.2" are allowed. The URL of this repo in `metadata.source` is allowed.

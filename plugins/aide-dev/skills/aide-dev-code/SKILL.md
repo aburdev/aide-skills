@@ -2,6 +2,9 @@
 name: aide-dev-code
 description: Write the code of one ticket in one role (for example backend, frontend or iOS), as the engineer of the project. It follows the role map from aide-setup-agents, the architecture, the design system and the skills of the role, writes the tests and reports each test run with the code state. Use when the aide-dev-engineer agent builds or fixes a ticket, or when the user says "write the code for F3-T1 as backend". Normally started by /aide-dev-implement. Not part of the spec flow.
 license: Apache-2.0
+metadata:
+  author: Avram Burdev
+  source: https://github.com/aburdev/aide-skills
 ---
 
 # Code
